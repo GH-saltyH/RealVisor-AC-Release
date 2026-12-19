@@ -1,0 +1,98 @@
+RealVisor - Third-Party Notices
+===============================
+
+RealVisor contains material that is based on work by others. Each item below
+stays under its own license, as listed. Where an item's license allows
+redistribution or other uses, those rights apply to that item, and the
+RealVisor License does not restrict them (see LICENSE.txt, section 6).
+
+Only material that ships in the RealVisor release is listed here.
+
+-------------------------------------------------------------------------------
+1. Helmet model and its textures
+-------------------------------------------------------------------------------
+Used in:   apps/lua/realvisor/visors/visor_typeA_full_rev1.kn5
+           (helmet shell, visor glass, band, wings, screws and buttons)
+           apps/lua/realvisor/texture/PROFILE/ (wing normals, screws and
+           buttons in PARTS/, interior fabric in FABRIC/)
+Based on:  "LANDO NORRIS 2025 HELMET F1 WORLD CHAMPION" (Sketchfab, 2025)
+Author:    bad_bovy (https://sketchfab.com/bad_bovy)
+Source:    https://sketchfab.com/3d-models/lando-norris-2025-helmet-f1-world-champion-7c0cb0b687484e0dad150b9df85fc2f1
+License:   No license is stated on the model page.
+Permission: Not obtained
+Changes:   Remodelled and re-UV-mapped for Assetto Corsa; meshes split and
+           renamed; visor optics, rain and band layers added; converted to
+           KN5. Textures re-baked to the RealVisor UV layouts, recoloured,
+           and repacked for CSP shaders. The original livery is not included.
+
+-------------------------------------------------------------------------------
+2. Balaclava model
+-------------------------------------------------------------------------------
+Used in:   apps/lua/realvisor/visors/visor_typeA_full_rev1.kn5 (balaclava)
+Based on:  "Balaclava" by Mihail (-wMw-)
+Source:    https://sketchfab.com/3d-models/balaclava-a737e84290b047cd8a6e5dc63a2b940c
+License:   Creative Commons Attribution 4.0 International (CC BY 4.0),
+           https://creativecommons.org/licenses/by/4.0/
+Changes:   Fitted inside the helmet; materials converted for CSP shaders.
+
+-------------------------------------------------------------------------------
+3. Face model and textures
+-------------------------------------------------------------------------------
+Used in:   apps/lua/realvisor/visors/visor_typeA_full_rev1.kn5 (face)
+           apps/lua/realvisor/texture/FACE/ (face_t1_diff, face_t1_normal,
+           face_t1_maps)
+Based on:  "Charles test 4" (Sketchfab, 2017)
+Author:    florianhilt (https://sketchfab.com/florianhilt)
+Source:    https://sketchfab.com/3d-models/charles-test-4-cfebe32e7ce44f1b943d756e95317da6
+License:   No license is stated on the model page.
+Permission: Not obtained
+Changes:   Fitted inside the helmet; skin tone, normal and material maps
+           rebuilt for the in-helmet view.
+
+-------------------------------------------------------------------------------
+4. Shader code from Custom Shaders Patch (acc-shaders)
+-------------------------------------------------------------------------------
+Used in:   apps/lua/realvisor/shaders/frameRainCSP.hlsl
+           apps/lua/realvisor/shaders/frameRainMaps.hlsl
+           (CSP's car rain, ported to draw on the helmet shell)
+Based on:  acc-shaders: custom_objects/common/ and custom/rain/
+Source:    https://gitlab.com/ac-custom-shaders-patch/public/acc-shaders
+License:   MIT
+Changes:   Ported to a RealVisor Lua shader pass; inputs mapped to the visor.
+
+    The MIT License (MIT)
+
+    Copyright (c) 2018-2023 henter, x4fab, and contributors
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy of
+    this software and associated documentation files (the "Software"), to deal in
+    the Software without restriction, including without limitation the rights to
+    use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+    the Software, and to permit persons to whom the Software is furnished to do so,
+    subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+    FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+    COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+    IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+    CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+Not third-party material
+-------------------------------------------------------------------------------
+The default visor design "Hello New Normal 2026" (visors/saltyH_newNormal2026)
+was made by saltyH from AI-generated image patterns. The helmet shell opening
+masks were made by saltyH in Blender and Photoshop. All other code, shaders
+and textures of RealVisor are original work by saltyH unless listed above.
+
+-------------------------------------------------------------------------------
+Custom Shaders Patch and Assetto Corsa
+-------------------------------------------------------------------------------
+RealVisor runs on Custom Shaders Patch and Assetto Corsa. They are not part
+of RealVisor and are not included. Assetto Corsa is a trademark of its owner.
+Names of real drivers, teams and helmet designs are used only to describe
+the visor profiles they inspired; no endorsement is implied.

@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to RealVisor releases. Versions follow the app's `manifest.ini`.
+
+## 0.11.1 — 2026-12-19
+
+First public release.
+
+### What is in it
+
+- **Visor optics.** You see the world through the visor glass with an out-of-focus visor edge and housing. The glass shows the inner reflection of your face and helmet, ghosts from the sun and headlights, and coating and scratches. Quality runs from Low to Ultra.
+- **RainFX2: rain on the visor.** Drops grow, merge, run with the wind and leave trails. Spray from the cars ahead adds mist, and the visor dries when the rain stops.
+- **Visor tint.** Eight presets plus Custom (light through, mirror coating, two-colour gradient). Each tint changes the view from inside and the look from outside.
+  - **Default** uses the design's own tint.
+  - **Auto (weather)** switches between a sunny tint and a clear tint, with an adjustable hold time.
+  - The tint is kept per car and skin.
+- **Visor designs.** Visor profiles change the band, shell, wings, screws, fabric and default tint. One design ships: *Hello New Normal 2026*. You can make your own; see the [customize guides](docs/customize/visor-profile.md).
+- **NeckFX cockpit camera** (Real Visor script, v0.6). Head movement from G forces, bumps and the look into corners, with adjustable strength.
+- **Per-car fit.** Visor position, camera and neck pivot are saved per car. Five 2026 F1 cars come tuned.
+- **Three tabs.** Config, Camera override and Transform, each with a **Reset this tab** button.
+
+### Changes since the 0.11.0 test build
+
+- **Updates keep your settings.** Your files store only what differs from the shipped defaults. When a release brings new defaults, RealVisor asks once: **Use the new defaults** or **Keep my settings**.
+- **Fixed:** the visor showed the model's plain textures when the stored design was not installed. It now falls back to the default design.
+- **Fixed:** RainFX2 did not start because a data file was missing from the package.
+- **Fixed:** the driver's head stayed scaled down after turning RealVisor off.
+- **Fixed:** the app camera stayed active after turning **Cockpit camera control** off.
+- **New:** visor tint **Default** and **Custom**, profile tints (`[TINT] DEFAULT / SUNNY / NOT_SUNNY`), Auto visor with a hold time, and the tint kept per car and skin.
+- **New:** a NeckFX strength slider (0–150 %).
+- **New:** a **Rescan** button next to **Design**. It reloads the design list and every `visor_profile.ini` without a restart.
+- **Changed:** at an air temperature of 0 °C or below, the falling rain makes no visor drops, matching CSP's snow. Road spray still does.
+- **Changed:** "No clouds" weather counts as sunny for Auto.

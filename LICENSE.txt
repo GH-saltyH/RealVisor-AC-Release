@@ -1,0 +1,66 @@
+RealVisor License
+Version 1.0 (2026-12-19)
+
+Copyright (c) 2026 saltyH. All rights reserved, except as granted below.
+
+"RealVisor" means the files distributed in the official RealVisor release
+archive (the Assetto Corsa / Custom Shaders Patch app "Real Visor Overlay",
+its shaders, textures, models, presets, default settings, the companion
+cockpit camera script "RealVisorCameras" and the documentation), in any
+version, in original or modified form.
+
+1. Use
+   You may download, install and use RealVisor free of charge.
+
+2. Modification
+   You may modify RealVisor for your own use: edit its scripts, shaders,
+   settings and textures, and create your own visor profiles, tints and
+   presets. You do so at your own risk.
+
+3. No redistribution
+   You may not distribute, publish, upload, mirror, sell, rent, sublicense
+   or otherwise make RealVisor or any part of it available to others, in
+   original or modified form, alone or as part of another package (for
+   example a mod pack, a car or track release, a content-manager bundle or
+   a re-upload on another site), without prior written permission from the
+   copyright holder.
+   Link to the official release page instead of sharing the files.
+
+4. Your own content
+   Visor profiles, tint values, presets and textures that you made
+   entirely yourself (that contain no file or part of a file from
+   RealVisor) belong to you, and you may share them freely under any terms
+   you choose. A shared profile must not include RealVisor files; it may
+   name RealVisor as required software.
+
+5. Notices
+   Keep this license and the copyright notice with any copy of RealVisor
+   you keep, and do not remove or change the author credits in it.
+
+6. Third-party material
+   Parts of RealVisor are based on third-party material. Such parts stay
+   under their own licenses, listed in THIRD_PARTY_NOTICES.txt; where those
+   licenses grant you more rights for those parts, they apply to those
+   parts only.
+
+7. No warranty
+   RealVisor is provided "as is", without warranty of any kind, express or
+   implied, including the warranties of merchantability, fitness for a
+   particular purpose and non-infringement. Use of experimental or
+   developer settings may break rendering or game stability.
+
+8. Limitation of liability
+   In no event shall the copyright holder be liable for any claim, damages
+   or other liability arising from, out of or in connection with RealVisor
+   or its use.
+
+9. Termination
+   Your rights under this license end automatically if you break any of
+   its terms. On termination you must stop using and delete RealVisor.
+
+10. Trademarks
+   This license grants no right to use the names, logos or trademarks of
+   the copyright holder, or of third parties shown in RealVisor (for
+   example car, team, driver or sponsor names and liveries).
+
+Permission requests: songak30@gmail.com

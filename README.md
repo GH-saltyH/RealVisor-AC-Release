@@ -1,0 +1,141 @@
+# RealVisor
+
+**A real helmet visor for Assetto Corsa (Custom Shaders Patch).** RealVisor draws the driver's visor in front of the cockpit camera, with rain on the visor, the visor's optics and tint, and a cockpit camera that follows the driver's neck.
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/cockpit_rain.jpg" alt="Rain on the visor, cockpit view"></td>
+    <td width="50%"><img src="images/cockpit_heavy_rain.jpg" alt="Heavy rain and spray behind another car"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="images/cockpit_sun_ghost.jpg" alt="Sun ghost and the visor edge out of focus"></td>
+    <td width="50%"><img src="images/cockpit_dusk.jpg" alt="Dusk through a dirty visor"></td>
+  </tr>
+</table>
+
+**Latest release:** [RealVisor 0.11.1](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
+
+---
+
+## Features
+
+| | |
+|---|---|
+| **Visor optics** | Out-of-focus visor edge and housing, the inner reflection of the driver's face and helmet, sun and headlight ghosts, coating and scratches. Everything is seen through a model of the eye that focuses far away. |
+| **Rain on the visor (RainFX2)** | Simulated drops that grow, merge, run with the wind and leave trails. Drop sizes follow the rain rate, and spray from the cars ahead adds mist. The visor dries when the rain stops. Rain stops below 0 °C, matching CSP's snow. |
+| **Visor tint** | Clear, smoke, iridium and custom tints. Each tint changes both what you see through the visor and how the visor looks from outside. **Auto** switches the tint with the weather and the sun. Your choice is kept per car and skin. |
+| **Visor designs** | Visor profiles change the band, frame, wings and screws. You can make your own and share them. |
+| **NeckFX cockpit camera** | A cockpit camera that moves your head with the car: G forces, bumps, the look into corners and neck sway. Its strength is adjustable. |
+| **Per-car fit** | The visor position, camera and neck pivot are saved per car. Five 2026 F1 cars come tuned. |
+
+### The visor from outside
+
+<table>
+  <tr>
+    <td width="33%"><img src="images/outside_front_iridium.jpg" alt="Iridium visor, front view in the rain"></td>
+    <td width="33%"><img src="images/outside_halo_rain.jpg" alt="Clear visor under the halo in the rain"></td>
+    <td width="33%"><img src="images/outside_visor_closeup.jpg" alt="Wet visor close up"></td>
+  </tr>
+</table>
+
+## Requirements
+
+- Assetto Corsa with **Custom Shaders Patch 0.3.1-preview2 or newer**.
+- **Content Manager**, to install.
+- A weather script with rain. **Pure** is recommended; RealVisor was tested with Pure and its rain.
+- A GPU with **8 GB of VRAM** for the Ultra optics quality. Lower qualities need less (see [Performance](#performance)).
+
+## Install
+
+1. Download `RealVisor_<version>.zip` from [Releases](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest).
+2. Drag the zip onto Content Manager and confirm the install. It installs two folders:
+   - `apps/lua/realvisor/` is the app.
+   - `extension/lua/cockpit-camera/RealVisorCameras/` is the NeckFX cockpit camera.
+3. Turn on the NeckFX cockpit camera (see [Set up the NeckFX camera](#set-up-the-neckfx-camera)). CSP does not let an app choose it for you.
+4. Start a session, open the app bar and turn on **Real Visor Overlay**.
+
+### Set up the NeckFX camera
+
+In Content Manager, open **Settings → Custom Shaders Patch → Camera → Cockpit (Neck FX)**.
+
+1. Under **Extension**, tick **Active**.
+
+   <img src="images/cm_neckfx_1_menu.png" width="640" alt="Content Manager: Custom Shaders Patch, Cockpit (Neck FX)">
+
+2. Under **Replace old CSP implementation with a custom script**, tick **Active**. Tick **Use in replays** too if you want NeckFX in replays.
+
+   <img src="images/cm_neckfx_2_script.png" width="640" alt="Content Manager: the custom script options and the Script list">
+
+3. Open the **Script** list and choose **Real Visor** (by saltyH, v0.6 or newer).
+
+   <img src="images/cm_neckfx_3_realvisor.png" width="640" alt="Content Manager: Real Visor chosen as the script">
+
+The app's top line shows **NeckFX on** when the camera is running.
+
+### Update
+
+Install the new zip over the old one in the same way. Your settings are kept. If a new version changes the default settings, the app asks once: **Use the new defaults** or **Keep my settings**. The defaults only change the settings you never touched.
+
+### Uninstall
+
+Delete the two folders above.
+
+## Quick start
+
+The app window has three tabs.
+
+- **Config**
+  - **Visor:** choose the visor design and the tint. Turn **Auto (weather)** on for a sunny / not sunny tint. **hold** sets how long the weather must stay the same before the tint changes.
+  - **Image:** visor reflections, optics quality, depth of field, blur quality, tear-off film.
+  - **Rain:** rain on the visor, rain on the helmet shell.
+- **Camera override:** what the visor follows in each game camera. This tab also has the driver neck anchor for outside views, NeckFX camera control and **NeckFX strength** (100 % = as tuned, 0 % = still).
+- **Transform:** fit the visor position for the current car.
+
+The top line shows the version, the active profile and whether the NeckFX camera is running.
+
+## Performance
+
+**Test setup:** RealVisor 0.11.1, a heavy-rain replay at Abu Dhabi (12 cars, the same 4 s of the lap for every run), CSP 0.3.1-preview2.
+
+| | |
+|---|---|
+| Output resolution | 3240 × 1823 |
+| Internal resolution | 1080 × 608 (DLSS) |
+| GPU | NVIDIA GeForce RTX 3070 (8 GB) |
+| CPU | AMD Ryzen 9 3900X @ 4.32 GHz |
+| Memory | DDR4-3600 |
+
+The table shows the cost of the visor glass for each optics quality, with blur quality Low.
+
+| Optics quality | Visor glass (GPU) | Extra VRAM | Notes |
+|---|---|---|---|
+| Low | 2.15 ms | — | |
+| Medium | +0.09 ms | +0.1 GB | |
+| **High** | +0.23 ms | +0.1 GB | **recommended** |
+| Very High | +0.63 ms | +0.4 GB | |
+| Ultra | +4.24 ms | +1.8 GB | not for GPUs under 8 GB |
+
+- **Blur quality:** Low → High adds 0.25–0.55 ms.
+- **Rain simulation:** about 1.6 ms of CPU and 1.6 ms of GPU while it rains, at any quality. It sleeps when the visor is dry.
+- Render scale and the DLSS mode are your own settings, and they decide most of the frame time.
+
+## Customize (advanced)
+
+These guides are for making your own visor designs and tints.
+
+- [Visor profile reference](docs/customize/visor-profile.md): the folder layout and every key in `visor_profile.ini`.
+- [Tint values](docs/customize/tint-spec.md): `[TINT] DEFAULT / SUNNY / NOT_SUNNY`, preset names and the `custom:` format., and how to read your own Custom colours in game.
+- [Textures](docs/customize/textures.md): every texture slot, with its size, format, colour space and what each channel stores.
+
+A profile you made yourself is yours to share. Share your own files, not RealVisor's (see [License](#license)).
+
+## FAQ
+
+- **The visor does not move with my head.** Choose **Real Visor** as the NeckFX cockpit camera script ([Set up the NeckFX camera](#set-up-the-neckfx-camera)).
+- **Nothing changes after I edited a shader or texture.** Check `Documents/Assetto Corsa/logs/custom_shaders_patch.log`. Shader errors fail silently in game.
+
+## License
+
+RealVisor is free to use and to modify for yourself. **Redistribution is not allowed** without permission. Do not re-upload RealVisor or put it in packs; link to this page instead. Visor profiles, tints and textures you made yourself can be shared freely. See [LICENSE.txt](LICENSE.txt) for the full terms. Some parts are based on third-party material; see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+
+Contact: songak30@gmail.com
