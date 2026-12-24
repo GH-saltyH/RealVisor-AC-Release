@@ -11,7 +11,7 @@ Only material that ships in the RealVisor release is listed here.
 -------------------------------------------------------------------------------
 1. Helmet model and its textures
 -------------------------------------------------------------------------------
-Used in:   apps/lua/realvisor/visors/visor_typeA_full_rev1.kn5
+Used in:   apps/lua/realvisor/visors/visor_typeA_full_rev2.kn5
            (helmet shell, visor glass, band, wings, screws and buttons)
            apps/lua/realvisor/texture/PROFILE/ (wing normals, screws and
            buttons in PARTS/, interior fabric in FABRIC/)
@@ -28,7 +28,7 @@ Changes:   Remodelled and re-UV-mapped for Assetto Corsa; meshes split and
 -------------------------------------------------------------------------------
 2. Balaclava model
 -------------------------------------------------------------------------------
-Used in:   apps/lua/realvisor/visors/visor_typeA_full_rev1.kn5 (balaclava)
+Used in:   apps/lua/realvisor/visors/visor_typeA_full_rev2.kn5 (balaclava)
 Based on:  "Balaclava" by Mihail (-wMw-)
 Source:    https://sketchfab.com/3d-models/balaclava-a737e84290b047cd8a6e5dc63a2b940c
 License:   Creative Commons Attribution 4.0 International (CC BY 4.0),
@@ -38,16 +38,18 @@ Changes:   Fitted inside the helmet; materials converted for CSP shaders.
 -------------------------------------------------------------------------------
 3. Face model and textures
 -------------------------------------------------------------------------------
-Used in:   apps/lua/realvisor/visors/visor_typeA_full_rev1.kn5 (face)
-           apps/lua/realvisor/texture/FACE/ (face_t1_diff, face_t1_normal,
-           face_t1_maps)
-Based on:  "Charles test 4" (Sketchfab, 2017)
-Author:    florianhilt (https://sketchfab.com/florianhilt)
-Source:    https://sketchfab.com/3d-models/charles-test-4-cfebe32e7ce44f1b943d756e95317da6
-License:   No license is stated on the model page.
-Permission: Not obtained
-Changes:   Fitted inside the helmet; skin tone, normal and material maps
-           rebuilt for the in-helmet view.
+Used in:   apps/lua/realvisor/visors/visor_typeA_full_rev2.kn5 (face, eyes,
+           eyelashes)
+           apps/lua/realvisor/texture/FACE/ (driver_face_*, driver_eyes_*)
+           apps/lua/realvisor/texture/GLASS/E1_GEOMETRY/ (face_*)
+Based on:  "Reality Scan 3D Male Character" (Sketchfab)
+Author:    TopboyXO
+Source:    https://sketchfab.com/3d-models/reality-scan-3d-male-character-36bbc857692b49bfa44a8bed7fbb847b
+License:   Creative Commons Attribution 4.0 International (CC BY 4.0),
+           https://creativecommons.org/licenses/by/4.0/
+Changes:   Only the face, eyes and eyelashes are used; cut, fitted inside the
+           helmet and converted to KN5. Skin, normal and material maps
+           repacked for CSP shaders; a sweat mask added.
 
 -------------------------------------------------------------------------------
 4. Shader code from Custom Shaders Patch (acc-shaders)
@@ -80,6 +82,17 @@ Changes:   Ported to a RealVisor Lua shader pass; inputs mapped to the visor.
     COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
     IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
     CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+5. Visor designs inspired by real helmets
+-------------------------------------------------------------------------------
+Used in:   apps/lua/realvisor/visors/ alonso_2026_singapore,
+           kimi_2026_worldchampion, ocon_2026_miami, oscar_2025_austin,
+           oscar_2026_monaco, russell_2026_lasvegas, russell_2026_singapore
+Design:    MDM design
+Changes:   Reinterpreted by saltyH from photographs of the real helmets for the
+           RealVisor UV layouts. The normal, roughness and metal maps were
+           inferred and made for RealVisor.
 
 -------------------------------------------------------------------------------
 Not third-party material

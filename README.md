@@ -13,7 +13,7 @@
   </tr>
 </table>
 
-**Latest release:** [RealVisor 0.11.1](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
+**Latest release:** [RealVisor 0.12.0](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
 
 ---
 
@@ -24,9 +24,9 @@
 | **Visor optics** | Out-of-focus visor edge and housing, the inner reflection of the driver's face and helmet, sun and headlight ghosts, coating and scratches. Everything is seen through a model of the eye that focuses far away. |
 | **Rain on the visor (RainFX2)** | Simulated drops that grow, merge, run with the wind and leave trails. Drop sizes follow the rain rate, and spray from the cars ahead adds mist. The visor dries when the rain stops. Rain stops below 0 °C, matching CSP's snow. |
 | **Visor tint** | Clear, smoke, iridium and custom tints. Each tint changes both what you see through the visor and how the visor looks from outside. **Auto** switches the tint with the weather and the sun. Your choice is kept per car and skin. |
-| **Visor designs** | Visor profiles change the band, frame, wings and screws. You can make your own and share them. |
-| **NeckFX cockpit camera** | A cockpit camera that moves your head with the car: G forces, bumps, the look into corners and neck sway. Its strength is adjustable. |
-| **Per-car fit** | The visor position, camera and neck pivot are saved per car. Five 2026 F1 cars come tuned. |
+| **Visor designs** | Eight designs ship. Visor profiles change the band, shell, wings and screws. You can make your own and share them. |
+| **NeckFX cockpit camera** | A cockpit camera that moves your head with the car: G forces, bumps, the look into corners, neck sway and glances at cars alongside. Its strength is adjustable. |
+| **Per-car fit** | The visor position, camera and neck pivot are saved per car. Nine cars come tuned: five 2026 F1 cars and four Porsches. |
 
 ### The visor from outside
 
@@ -66,7 +66,7 @@ In Content Manager, open **Settings → Custom Shaders Patch → Camera → Cock
 
    <img src="images/cm_neckfx_2_script.png" width="640" alt="Content Manager: the custom script options and the Script list">
 
-3. Open the **Script** list and choose **Real Visor** (by saltyH, v0.6 or newer).
+3. Open the **Script** list and choose **Real Visor** (by saltyH, v0.9.1 or newer).
 
    <img src="images/cm_neckfx_3_realvisor.png" width="640" alt="Content Manager: Real Visor chosen as the script">
 

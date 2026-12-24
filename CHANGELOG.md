@@ -2,6 +2,29 @@
 
 All notable changes to RealVisor releases. Versions follow the app's `manifest.ini`.
 
+## 0.12.0 — 2026-12-25
+
+### New
+
+- **Seven more visor designs:** 2026 Fernando Alonso @Singapore, 2026 Andrea Kimi Antonelli @World Champion, 2026 Esteban Ocon @Miami, 2025 Oscar Piastri @Austin, 2026 Oscar Piastri @Monaco, 2026 George Russell @Singapore and 2026 George Russell @Las Vegas. *Hello New Normal 2026* stays the default.
+- **Metal, glitter and hologram paint.** Metal paint reflects the surroundings in its own colour, painted glitter flashes grain by grain, and foil shows rainbow colours that follow the light.
+- **New helmet model:** a new driver face with eyes and lashes, more wing shapes, and shell patches.
+- **NeckFX 0.9.1:** head sway, glances at cars alongside, mirror checks, and **Look apex**, which aims at the racing line ahead.
+- **Rain:** drops hitting the visor open into a splash crater that breaks up. Spray from the car ahead reaches farther and arrives in puffs. A closed cockpit keeps rain and spray off the helmet.
+- **Nine cars come tuned:** the five 2026 F1 cars, the Porsche 911 Carrera RSR, 718 Spyder RS, 919 Street and 992 GT3 R.
+
+### Changed
+
+- The **Camera override** tab is split into four sections.
+- New default values for the visor reflections, ghosts, tint and cameras. RealVisor asks once whether to use them.
+
+### Fixed
+
+- The outside visor tint and films sat apart from the helmet on cars whose driver model is scaled.
+- With the rotation centre on the visor pivot, the driver's neck stretched.
+- Lamps lit metal shells as if they were white paint.
+- Shadows of nearby car parts were missing in the visor's inner reflection.
+
 ## 0.11.1 — 2026-12-19
 
 First public release.
