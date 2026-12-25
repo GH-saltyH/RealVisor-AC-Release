@@ -2,6 +2,18 @@
 
 All notable changes to RealVisor releases. Versions follow the app's `manifest.ini`.
 
+## 0.13.1 — 2026-12-25
+
+### New
+
+- **One more visor design:** 2026 Franco Colapinto @early season.
+- **Guide:** [Metal, glitter and prism foil](docs/customize/metal-and-prism.md), with every key, how to paint the masks and what to check.
+
+### Changed
+
+- New default values: the 2026 MCL40's cockpit camera, visor position and pivot, the shading of the visor housing by day and at night, and the eyelashes. RealVisor asks once whether to use them.
+- The visor profile and texture guides now list the wings, the layouts and the hidden parts of the current helmet model, and the `SHOW` key.
+
 ## 0.13.0 — 2026-12-25
 
 ### New

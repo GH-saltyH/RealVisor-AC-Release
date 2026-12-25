@@ -2,7 +2,7 @@
 
 A **visor profile** is a folder that changes how the visor looks. It can change the band, the shell (frame), the wings, the screws and buttons, the fabric inside the helmet and the default tint. Each profile shows up in **Config → Visor → Design**.
 
-This page covers the folder layout and every key in `visor_profile.ini`. For the tint keys, see [Tint values](tint-spec.md). For what each texture must contain, see [Textures](textures.md). For the fabric templates, see [Interior fabric](fabric.md).
+This page covers the folder layout and every key in `visor_profile.ini`. For the tint keys, see [Tint values](tint-spec.md). For what each texture must contain, see [Textures](textures.md). For the fabric templates, see [Interior fabric](fabric.md). For metal, glitter and hologram foil, see [Metal, glitter and prism foil](metal-and-prism.md).
 
 ## Quick start: make your own profile
 
@@ -80,6 +80,8 @@ All shell files share the **FRAME_MAIN UV layout** (2048 × 1024 in the shipped 
 | `txNormal` | Surface normal (base and coat). |
 | `txMaps` | Coat gloss, metal, reflectance and occlusion. |
 | `OPTICS_MAPS` | How the shell looks in the reflection inside the visor: specular and gloss. |
+| `OPTICS_NORMAL` | The normal for that reflection. Missing: `txNormal`. |
+| `GLITTER_MASK` | White where the metal is glitter. See [Metal, glitter and prism foil](metal-and-prism.md#glitter). |
 | *shader property* | Any shader property, such as `pbSmoothness = 0, 1`, `pbClearCoatF0 = 0.166` or `ksDiffuse = 1`. It replaces the common value for this profile only. |
 
 Useful properties (the values are the shipped profile's):
@@ -93,20 +95,26 @@ Useful properties (the values are the shipped profile's):
 | `pbReflectance` | 0.04, 0.059 | Base reflectance range, selected by `txMaps` B. |
 | `pbMetalness` | 0, 1 | Metal range: `txMaps` G maps from x to y. |
 | `ksDiffuse` | 1 | Diffuse brightness. |
+| `pbOcclusion` | (common: 0, 1) | How `txMaps` A dims the reflection. Metal and foil use `0.2, 20.2`, see [Metal](metal-and-prism.md#metal). |
+
+### `[METAL_PAINT]` and `[PRISM]` — metal, glitter and hologram foil
+
+`[METAL_PAINT]` makes the metal parts of the shell and of opaque wings reflect in their own colour, with flashing glitter where the design has it. `[PRISM]` draws hologram foil whose rainbow follows the light. The masks, every key and examples are in [Metal, glitter and prism foil](metal-and-prism.md).
 
 ### `[MESHES]` — show and hide parts of the visor model
 
 | Key | Value | Meaning |
 |---|---|---|
 | `HIDE` | mesh names, separated by `,` or `\|` | The meshes to hide. This list **replaces** the common list, so write the whole list. `HIDE =` with nothing after it shows every mesh. |
+| `SHOW` | mesh names | Meshes to show although a list hides them. `SHOW` wins over `HIDE`, so most profiles need only this key. |
 
-The common list is `WING_R01, WING_R02, WING_F01, WING_TOP01, WING_TOP02`. The shipped profile hides `WING_R01, WING_R03, WING_TOP01, WING_TOP02, BUTTON_BODY01, BUTTON_METAL_T01`, and shows `WING_R02` with its own textures.
+The common list hides every wing except `WING_TOPSIDE`, and all buttons and the clip. `FRAME_MAIN_PATCHES` (small covers for gaps in the shell) stays hidden unless `SHOW` names it. For example: `SHOW = WING_F01, WING_R04, WING_TOP03, BUTTON_METAL_T02, BUTTON_BODY02, BUTTON_CLIP`.
 
 Mesh names of the visor model:
 
 | Group | Meshes |
 |---|---|
-| Wings (side and top fins) | `WING_R01`, `WING_R02`, `WING_R03`, `WING_F01`, `WING_TOP01`, `WING_TOP02`, `WING_TOP03`, `WING_TOPSIDE` |
+| Wings (side and top fins) | `WING_R01`, `WING_R02`, `WING_R02b`, `WING_R03`, `WING_R04`, `WING_F01`, `WING_TOP01`, `WING_TOP02`, `WING_TOP03`, `WING_TOPSIDE` |
 | Screws | `SCREW_BLACK` (pivot), `SCREW_BACK_BODY` (lock), `SCREW_METAL_S01`, `SCREW_METAL_S02`, `SCREW_METAL_R01`, `SCREW_METAL_R02` |
 | Buttons and clip | `BUTTON_CLIP`, `BUTTON_BODY01`, `BUTTON_BODY02`, `BUTTON_METAL_T01`, `BUTTON_METAL_T02` |
 | Camera | `CAM` |
@@ -130,10 +138,9 @@ Each wing has its own UV layout, so a texture must match its mesh:
 
 | Wing | UV layout |
 |---|---|
-| `WING_R02` | 2:1 atlas (2048 × 1024 in the shipped profile) |
-| `WING_R03`, `WING_TOP03`, `WING_TOPSIDE` | the square legacy layout |
-| `WING_R01`, `WING_F01` | their own layout |
-| `WING_TOP01`, `WING_TOP02` | no UV: `COLOR`, `GLOSS` and `METAL` only |
+| `WING_R02`, `WING_R02b` | 2:1, the same layout for both (2048 × 1024 in the shipped profile) |
+| `WING_R01`, `WING_R03`, `WING_R04`, `WING_F01` | 2:1, each its own layout |
+| `WING_TOP01`, `WING_TOP02`, `WING_TOP03`, `WING_TOPSIDE` | square, each its own layout |
 
 ### Screws, buttons and the camera: `[SCREW_ANCHOR]`, `[SCREW_LOCK]`, `[BUTTON_CLIP]`, `[METAL]`, `[METAL_RIM]`, `[WASHER]`, `[CAM]`, `[CAM_COVER]`
 

@@ -51,7 +51,7 @@ Ribs and grids run up and down on the pads, and front to back on the chin pads, 
 | `detailUVMultiplier` | Weave size. A **larger number makes a finer weave**. One tile is 740 mm ÷ this number. |
 | `detailNormalBlend` | Depth of the relief. 0 = flat; the templates use 1 to 2. |
 
-The visor camera is close to the fabric, so a weave at its true size can look coarse. The shipped designs use 37 for denim and 52 for velour. Very large numbers make the weave smaller than a pixel, and the fabric looks smooth.
+The visor camera is close to the fabric, so a weave at its true size can look coarse. The shipped designs use 37 for denim and 52 for velour. Very large numbers shrink the weave until its pattern is gone and only a fine texture is left. That can be a look of its own: the default design uses `waffle` at 423 for it.
 
 ## Colour map: areas and logos
 
@@ -96,6 +96,6 @@ To use a fabric you baked yourself, give `txNormal` or `txMaps` and leave out `T
 | You see | Check |
 |---|---|
 | The common velour instead of your template | The spelling of the `TEMPLATE` name. |
-| No weave | `detailUVMultiplier` is too large, or `detailNormalBlend` is 0. |
+| No visible pattern | `detailUVMultiplier` is very large, or `detailNormalBlend` is 0. |
 | Colours on the wrong pads | The texture uses the layout of 0.12.0 or older. |
 | The shell lost its glitter or metal | `[FABRIC]` was written in the middle of `[FRAME_MAIN]`. Move it after the last shell key. |

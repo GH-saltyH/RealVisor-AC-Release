@@ -97,8 +97,8 @@ The shell uses CSP's clear-coat PBR shader. The base layer is a rough paint. A c
 
 | Channel | Meaning | Shipped |
 |---|---|---|
-| RGB | Paint colour. | |
-| A | 1 | 255 |
+| RGB | Paint colour. On metal, this is the colour of the reflection. | |
+| A | 1. With `[PRISM]`: 0 = hologram foil. | 255 |
 
 ### `txNormal`
 
@@ -113,9 +113,13 @@ The shell uses CSP's clear-coat PBR shader. The base layer is a rough paint. A c
 | R | Coat gloss (1 − roughness), mapped through `pbClearCoatSmoothness`. | 0.90–0.95 |
 | G | Metal, mapped through `pbMetalness`. | mostly 0, up to 0.90 |
 | B | Reflectance select: 0 → `pbReflectance` x, 1 → y. Use 0 for holes and vents (black, no coat reflection). | mostly 1 |
-| A | Occlusion: 1 = open, 0.2 in holes. | 0.2–1 |
+| A | Occlusion: 1 = open, 0.2 in holes. Metal and foil use other values together with `pbOcclusion`, see [Metal](metal-and-prism.md#metal). | 0.2–1 |
 
 The coat reflection is set by `pbClearCoatF0` in the profile. See [Visor profile](visor-profile.md#frame_main--the-helmet-shell-around-the-visor).
+
+### `GLITTER_MASK` — 2:1, half size is enough
+
+White = painted glitter, black = smooth metal or paint. Read only where the metal map is white. See [Glitter](metal-and-prism.md#glitter).
 
 ### `OPTICS_MAPS` — 2:1 (1024 × 512)
 
@@ -133,10 +137,9 @@ The wings use the `nePBR_MultiMap_NMDetail` shader. Each wing has its own UV lay
 
 | Wing | Layout | Shipped |
 |---|---|---|
-| `WING_R02` | 2:1 atlas | `wing_R02_*.png`, 2048 × 1024 |
-| `WING_R03`, `WING_TOP03`, `WING_TOPSIDE` | square legacy layout | (common: `texture/PROFILE/wing_default_txNormal_legacy.png`, 2048 × 2048) |
-| `WING_R01` | its own square layout | (common: `wing_default_txNormal_r01.png`) |
-| `WING_F01`, `WING_TOP01`, `WING_TOP02` | none usable | `COLOR` / `GLOSS` / `METAL` only |
+| `WING_R02`, `WING_R02b` | 2:1, the same layout for both | `wing_R02_*.png`, 2048 × 1024 |
+| `WING_R01`, `WING_R03`, `WING_R04`, `WING_F01` | 2:1, each its own | `WING_R03` in `oscar_2025_austin`, `WING_R04` in `ocon_2026_miami` |
+| `WING_TOP01`, `WING_TOP02`, `WING_TOP03`, `WING_TOPSIDE` | square, each its own | (common flat normal) |
 
 ### `txDiffuse`
 
