@@ -13,7 +13,7 @@
   </tr>
 </table>
 
-**Latest release:** [RealVisor 0.13.2](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
+**Latest release:** [RealVisor 0.13.3](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
 
 ---
 

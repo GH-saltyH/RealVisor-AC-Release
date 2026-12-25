@@ -2,6 +2,13 @@
 
 All notable changes to RealVisor releases. Versions follow the app's `manifest.ini`.
 
+## 0.13.3 — 2026-12-26
+
+### Fixed
+
+- The neck and the upper visor band no longer turn light grey when light hits them, by day or at night. RealVisor asks once whether to use the new default values.
+- The third-party notices name the right source for the 2026 Lando Norris @Las Vegas design.
+
 ## 0.13.2 — 2026-12-26
 
 ### New

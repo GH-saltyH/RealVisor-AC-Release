@@ -88,14 +88,20 @@ Changes:   Ported to a RealVisor Lua shader pass; inputs mapped to the visor.
 -------------------------------------------------------------------------------
 Used in:   apps/lua/realvisor/visors/ alonso_2026_singapore,
            colapinto_2026_earlyseason,
-           kimi_2026_worldchampion, lando_2026_lasvegas,
-           lawson_2024_lasvegas, ocon_2026_miami, oscar_2025_austin,
-           oscar_2025_LVretro, oscar_2026_monaco, russell_2026_lasvegas,
-           russell_2026_singapore
+           kimi_2026_worldchampion, lawson_2024_lasvegas, ocon_2026_miami,
+           oscar_2025_austin, oscar_2025_LVretro, oscar_2026_monaco,
+           russell_2026_lasvegas, russell_2026_singapore
 Design:    MDM design
 Changes:   Reinterpreted by saltyH from photographs of the real helmets for the
            RealVisor UV layouts. The normal, roughness and metal maps were
            inferred and made for RealVisor.
+
+Used in:   apps/lua/realvisor/visors/lando_2026_lasvegas
+Reference: Product photographs of "Lando Norris 2026 Las Vegas GP F1 Replica
+           Helmet", 123Helmets
+Source:    https://123helmets.com/product/lando-norris-2026-las-vegas-gp-f1-replica-helmet/
+Changes:   Recreated by saltyH from the product photographs for the RealVisor
+           UV layouts.
 
 -------------------------------------------------------------------------------
 6. Interior fabric templates
