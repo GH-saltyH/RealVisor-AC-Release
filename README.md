@@ -13,7 +13,7 @@
   </tr>
 </table>
 
-**Latest release:** [RealVisor 0.13.1](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
+**Latest release:** [RealVisor 0.13.2](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
 
 ---
 
@@ -24,7 +24,7 @@
 | **Visor optics** | Out-of-focus visor edge and housing, the inner reflection of the driver's face and helmet, sun and headlight ghosts, coating and scratches. Everything is seen through a model of the eye that focuses far away. |
 | **Rain on the visor (RainFX2)** | Simulated drops that grow, merge, run with the wind and leave trails. Drop sizes follow the rain rate, and spray from the cars ahead adds mist. The visor dries when the rain stops. Rain stops below 0 °C, matching CSP's snow. |
 | **Visor tint** | Clear, smoke, iridium and custom tints. Each tint changes both what you see through the visor and how the visor looks from outside. **Auto** switches the tint with the weather and the sun. Your choice is kept per car and skin. |
-| **Visor designs** | Ten designs ship, some with real metal, glitter and hologram foil. Visor profiles change the band, shell, wings, screws and interior fabric. You can make your own and share them. |
+| **Visor designs** | Twelve designs ship, some with real metal, glitter and hologram foil. Visor profiles change the band, shell, wings, screws and interior fabric. You can make your own and share them. |
 | **NeckFX cockpit camera** | A cockpit camera that moves your head with the car: G forces, bumps, the look into corners, neck sway and glances at cars alongside. Its strength is adjustable. |
 | **Per-car fit** | The visor position, camera and neck pivot are saved per car. Nine cars come tuned: five 2026 F1 cars and four Porsches. |
 

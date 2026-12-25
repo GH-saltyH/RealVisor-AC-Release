@@ -2,6 +2,17 @@
 
 All notable changes to RealVisor releases. Versions follow the app's `manifest.ini`.
 
+## 0.13.2 — 2026-12-26
+
+### New
+
+- **Two more visor designs:** 2026 Lando Norris @Las Vegas and 2025 Oscar Piastri @Las Vegas Retro.
+
+### Changed
+
+- *Hello New Normal 2026*, the default design, has metal paint on its shell.
+- 2024 Liam Lawson @Las Vegas has its own tint: iridium in the sun, a light tint otherwise.
+
 ## 0.13.1 — 2026-12-25
 
 ### New
