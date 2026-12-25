@@ -193,12 +193,12 @@ A part without a texture can use `COLOR`, plus `TINT_MASK` (RGB, white = no tint
 
 ## Fabric (`[FABRIC]`) — BODY_FABRIC_TRACE UV
 
-The common set is in `texture/PROFILE/FABRIC/`: 2048 × 2048 colour and normal, and 1024 × 1024 maps.
+Most profiles need no fabric texture: a built-in template gives the weave (see [Interior fabric](fabric.md)). Use `txDiffuse` for areas and logos. The [layout picture](../../images/fabric_uv_layout.png) names each part; it changed in 0.13.0. The common colour map is `texture/PROFILE/FABRIC/fabric_txDiffuse.png`, 2048 × 2048.
 
 | Texture | Channel | Meaning |
 |---|---|---|
 | `txDiffuse` | RGB | Fabric colour. |
-| | A | Detail mask: 1 = no tiled fleece detail (the common set uses 1 everywhere). |
+| | A | 1. With a template the weave is drawn whatever the alpha is. |
 | `txNormal` | RGB | Tangent normal. |
 | `txMaps` | R | Gloss (1 − roughness), mapped through `pbSmoothness`. |
 | | G | Metal. |

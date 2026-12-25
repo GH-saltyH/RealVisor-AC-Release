@@ -2,7 +2,7 @@
 
 A **visor profile** is a folder that changes how the visor looks. It can change the band, the shell (frame), the wings, the screws and buttons, the fabric inside the helmet and the default tint. Each profile shows up in **Config → Visor → Design**.
 
-This page covers the folder layout and every key in `visor_profile.ini`. For the tint keys, see [Tint values](tint-spec.md). For what each texture must contain, see [Textures](textures.md).
+This page covers the folder layout and every key in `visor_profile.ini`. For the tint keys, see [Tint values](tint-spec.md). For what each texture must contain, see [Textures](textures.md). For the fabric templates, see [Interior fabric](fabric.md).
 
 ## Quick start: make your own profile
 
@@ -156,17 +156,29 @@ The order of precedence, lowest first: the common `[PARTS]`, the common group, t
 
 ### `[FABRIC]` — the fabric inside the helmet
 
-The fabric is the lining you see through the visor and in its reflection. All fabric textures use the **BODY_FABRIC_TRACE UV layout**. The common fabric is in `texture/PROFILE/fabric_material.ini`. Profile keys replace the common ones key by key.
+The fabric is the lining you see through the visor and in its reflection. All fabric textures use the **BODY_FABRIC_TRACE UV layout**. The common fabric is in `texture/PROFILE/fabric_material.ini`: a built-in template (velour) and a grey colour map. Profile keys replace the common ones key by key, so a profile that only wants another colour needs one line, `COLOR`.
 
 | Key | Value | Meaning |
 |---|---|---|
-| `COLOR` | r, g, b | One flat colour instead of the common colour map. |
-| `txDiffuse` | file | Colour; alpha = detail mask (1 = no tiled fleece detail). |
-| `txNormal` | file | Normal. |
+| `TEMPLATE` | name | A built-in fabric instead of the common one: `jersey`, `suede`, `velour`, `corduroy`, `denim`, `fleece`, `terry` or `waffle`. No textures needed. |
+| `COLOR` | `#RRGGBB` or r, g, b | One flat colour instead of the common colour map. |
+| `txDiffuse` | file | Colour map for areas and logos, instead of `COLOR`. Paint flat colours: the weave comes from the template. |
+| `txNormal` | file | Normal. With your own `txNormal` or `txMaps` and no `TEMPLATE`, your maps are used as they are, without the built-in weave. |
 | `txMaps` | file | R gloss, G metal, B = A = 1. |
 | `txDetail`, `txNormalDetail` | file | Tiled detail colour and normal. `detailUVMultiplier` sets the tiling. |
 | `COMMON` | `0` | Drop the common fabric and use the plain cloth look. |
 | *shader property* | values | A `nePBR_MultiMap_Cloth` property, for example `pbClothSheenColor = 1, 0.9, 0.8`. |
+
+See [Interior fabric](fabric.md) for pictures of the templates, the painting layout and examples. The shortest fabric is a template and a colour:
+
+```ini
+[FABRIC]
+TEMPLATE = suede
+COLOR = #C2C2C2
+```
+
+- Without `COLOR`, a template has its own colour.
+- `detailUVMultiplier` makes the weave finer (larger number) or coarser, `detailNormalBlend` sets the depth. The values of each template are in `texture/PROFILE/fabric_templates.ini`.
 
 ## Fallbacks
 

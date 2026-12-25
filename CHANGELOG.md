@@ -2,6 +2,23 @@
 
 All notable changes to RealVisor releases. Versions follow the app's `manifest.ini`.
 
+## 0.13.0 — 2026-12-25
+
+### New
+
+- **Interior fabrics.** Eight built-in fabrics for the lining inside the helmet: jersey, suede, velour, corduroy, denim, fleece, terry and waffle. A design picks one with `TEMPLATE` and a `COLOR` in its `visor_profile.ini`, without textures. See the new [fabric guide](docs/customize/fabric.md).
+- **One more visor design:** 2024 Liam Lawson @Las Vegas.
+
+### Changed
+
+- Every shipped design except Alonso has its own fabric or fabric colour.
+- Ribs and grids of the fabric run the same way on the left and right pads, as a mirror image.
+- **For designers:** the fabric texture layout changed. Fabric textures you made for 0.12.0 or older must be repainted on the [new layout](docs/customize/fabric.md#colour-map-areas-and-logos). Designs that only use `COLOR` are not affected.
+
+### Fixed
+
+- The relief of the fabric was inverted on the left chin pad.
+
 ## 0.12.0 — 2026-12-25
 
 ### New
