@@ -51,6 +51,7 @@
 
 - **In development.** The rain (RainFX2) and the conditions in which some features work are still being developed and may change.
 - **Possible crash when rendering restarts.** The game can crash if rendering restarts while the visor optics are being drawn, especially in the cockpit view through the visor. Be careful with anything that restarts it: the DLSS mode, render scale, sharpness and similar settings. Set them before you drive.
+- **No visor tint on windscreen water and wipers.** In cars with a windscreen, the game draws the water, wiper streaks and other windscreen effects after the visor. In first person they appear on top of the visor tint, so those areas look untinted. The visor's blur and edge refraction do not affect them either.
 - **Not tested with other mods or on many systems.** Conflicts with other mods, and stability on different hardware and setups, have not been checked.
 
 ## Install
