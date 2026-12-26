@@ -15,6 +15,8 @@
 
 **Latest release:** [RealVisor 0.13.3](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
 
+> **RealVisor is still in development and is not finished.** Please read the [known issues](#known-issues) before you install it.
+
 ---
 
 ## Features
@@ -44,6 +46,12 @@
 - **Content Manager**, to install.
 - A weather script with rain. **Pure** is recommended; RealVisor was tested with Pure and its rain.
 - A GPU with **8 GB of VRAM** for the Ultra optics quality. Lower qualities need less (see [Performance](#performance)).
+
+## Known issues
+
+- **In development.** The rain (RainFX2) and the conditions in which some features work are still being developed and may change.
+- **Possible crash when rendering restarts.** The game can crash if rendering restarts while the visor optics are being drawn, especially in the cockpit view through the visor. Be careful with anything that restarts it: the DLSS mode, render scale, sharpness and similar settings. Set them before you drive.
+- **Not tested with other mods or on many systems.** Conflicts with other mods, and stability on different hardware and setups, have not been checked.
 
 ## Install
 
