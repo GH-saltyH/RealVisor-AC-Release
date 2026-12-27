@@ -53,6 +53,7 @@
 
 - **In development.** The rain (RainFX2) and the conditions in which some features work are still being developed and may change.
 - **Possible crash when rendering restarts.** The game can crash if rendering restarts while the visor optics are being drawn, especially in the cockpit view through the visor. Be careful with anything that restarts it: the DLSS mode, render scale, sharpness and similar settings. Set them before you drive.
+- **Extra FX TAA is not recommended.** With TAA and no upscaler, the drops on the visor can sparkle and flicker heavily. The many tiny drops make it worse, and no RealVisor setting removes it. This comes from how TAA works together with the visor, and we do not expect to be able to fix it. Use an upscaler such as **DLSS** instead, or SMAA. In versions up to 0.14.0-preview2, TAA without an upscaler can also freeze, distort or darken the picture until it is black.
 - **No visor tint on windscreen water and wipers.** In cars with a windscreen, the game draws the water, wiper streaks and other windscreen effects after the visor. In first person they appear on top of the visor tint, so those areas look untinted. The visor's blur and edge refraction do not affect them either. The preview release fixes the tint, the edge refraction and the visor's inner reflection, but not in VR; the blur away from the edge still does not reach them.
 - **Not tested with other mods or on many systems.** Conflicts with other mods, and stability on different hardware and setups, have not been checked.
 
