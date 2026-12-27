@@ -31,7 +31,8 @@ All notable changes to RealVisor releases. Versions follow the app's `manifest.i
 ### Known limits
 
 - Performance can drop suddenly, by tens of fps, when the game runs out of video memory or the GPU reaches its limit. Ultra optics gets there soonest, but it can happen at any quality. Choose a quality that leaves some VRAM free; see *Choosing the optics quality* in the README.
-- In cars with a windscreen, the new edge, tint and drop effects add about 1.1 ms of GPU time in our test (Porsche 992 GT3 R, parked in heavy rain, High optics). The cost while driving has not been measured. In a closed car no rain falls on the visor, so the rain simulation, which costs more than that, stops once the visor is dry.
+- In cars with a windscreen, the new edge, tint and drop effects add about 1.1 ms of GPU time in our test (Porsche 992 GT3 R, parked in heavy rain, High optics). The cost while driving has not been measured.
+- **Known issue in closed cars:** the visor can get wet for a moment when the app starts, and those drops stay for a long time. The rain simulation also keeps running although no more rain reaches the visor, which costs GPU time for nothing. A fix is planned for the next preview.
 - The first start after the update takes longer, because the shaders are compiled again. Wait until the visor looks complete before you drive or measure the frame rate.
 
 ## 0.13.3 — 2026-12-26
