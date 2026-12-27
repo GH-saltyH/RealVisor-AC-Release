@@ -15,6 +15,8 @@
 
 **Latest release:** [RealVisor 0.13.3](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
 
+**Preview release:** [RealVisor 0.14.0-preview1](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/tag/v0.14.0-preview1), only for **CSP 0.3.2-preview76 (build 4382) or newer**. It is for trying new features early and is less tested. If you use an older CSP, install the latest release above.
+
 > **RealVisor is still in development and is not finished.** Please read the [known issues](#known-issues) before you install it.
 
 ---
@@ -28,7 +30,7 @@
 | **Visor tint** | Clear, smoke, iridium and custom tints. Each tint changes both what you see through the visor and how the visor looks from outside. **Auto** switches the tint with the weather and the sun. Your choice is kept per car and skin. |
 | **Visor designs** | Twelve designs ship, some with real metal, glitter and hologram foil. Visor profiles change the band, shell, wings, screws and interior fabric. You can make your own and share them. |
 | **NeckFX cockpit camera** | A cockpit camera that moves your head with the car: G forces, bumps, the look into corners, neck sway and glances at cars alongside. Its strength is adjustable. |
-| **Per-car fit** | The visor position, camera and neck pivot are saved per car. Nine cars come tuned: five 2026 F1 cars and four Porsches. |
+| **Per-car fit** | The visor position, camera and neck pivot are saved per car. Nine cars come tuned: five 2026 F1 cars and four Porsches. The preview adds two more 2026 F1 cars. |
 
 ### The visor from outside
 
@@ -42,7 +44,7 @@
 
 ## Requirements
 
-- Assetto Corsa with **Custom Shaders Patch 0.3.1-preview2 or newer**.
+- Assetto Corsa with **Custom Shaders Patch 0.3.1-preview2 or newer**. The preview release needs **0.3.2-preview76 or newer**.
 - **Content Manager**, to install.
 - A weather script with rain. **Pure** is recommended; RealVisor was tested with Pure and its rain.
 - A GPU with **8 GB of VRAM** for the Ultra optics quality. Lower qualities need less (see [Performance](#performance)).
@@ -51,12 +53,12 @@
 
 - **In development.** The rain (RainFX2) and the conditions in which some features work are still being developed and may change.
 - **Possible crash when rendering restarts.** The game can crash if rendering restarts while the visor optics are being drawn, especially in the cockpit view through the visor. Be careful with anything that restarts it: the DLSS mode, render scale, sharpness and similar settings. Set them before you drive.
-- **No visor tint on windscreen water and wipers.** In cars with a windscreen, the game draws the water, wiper streaks and other windscreen effects after the visor. In first person they appear on top of the visor tint, so those areas look untinted. The visor's blur and edge refraction do not affect them either.
+- **No visor tint on windscreen water and wipers.** In cars with a windscreen, the game draws the water, wiper streaks and other windscreen effects after the visor. In first person they appear on top of the visor tint, so those areas look untinted. The visor's blur and edge refraction do not affect them either. The preview release fixes the tint and the edge refraction, but not in VR; the blur away from the edge still does not reach them.
 - **Not tested with other mods or on many systems.** Conflicts with other mods, and stability on different hardware and setups, have not been checked.
 
 ## Install
 
-1. Download `RealVisor_<version>.zip` from [Releases](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest).
+1. Download `RealVisor_<version>.zip` from [Releases](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest), or the preview from the link at the top of this page.
 2. Drag the zip onto Content Manager and confirm the install. It installs two folders:
    - `apps/lua/realvisor/` is the app.
    - `extension/lua/cockpit-camera/RealVisorCameras/` is the NeckFX cockpit camera.
@@ -81,6 +83,15 @@ In Content Manager, open **Settings → Custom Shaders Patch → Camera → Cock
 
 The app's top line shows **NeckFX on** when the camera is running.
 
+### The first start takes longer
+
+The first time you use RealVisor, Custom Shaders Patch has to compile its shaders. Until that is done, the visor, the rain or the blur can be missing or look incomplete, and the game can stutter.
+
+- **Wait before you judge it.** Stay parked in the pits until the visor looks complete and the frame rate is steady, then drive. How long this takes depends on your CPU.
+- **Later starts are faster,** because the compiled shaders are kept in the game's cache.
+- **It happens again** after a RealVisor or CSP update, after you clear the cache, and the first time you choose another optics quality.
+- **Measure performance only afterwards.** The fps during compilation says nothing about the real cost.
+
 ### Update
 
 Install the new zip over the old one in the same way. Your settings are kept. If a new version changes the default settings, the app asks once: **Use the new defaults** or **Keep my settings**. The defaults only change the settings you never touched.
@@ -104,7 +115,7 @@ The top line shows the version, the active profile and whether the NeckFX camera
 
 ## Performance
 
-**Test setup:** RealVisor 0.11.1, a heavy-rain replay at Abu Dhabi (12 cars, the same 4 s of the lap for every run), CSP 0.3.1-preview2.
+**Test setup:** RealVisor 0.14.0-preview1, a heavy-rain replay at Abu Dhabi (12 cars, the same 4 s of the lap for every run), CSP 0.3.2-preview76.
 
 | | |
 |---|---|
@@ -114,19 +125,28 @@ The top line shows the version, the active profile and whether the NeckFX camera
 | CPU | AMD Ryzen 9 3900X @ 4.32 GHz |
 | Memory | DDR4-3600 |
 
-The table shows the cost of the visor glass for each optics quality, with blur quality Low.
+The table shows the cost of the visor glass for each optics quality, with blur quality Low. Extra VRAM is compared with the Low row.
 
 | Optics quality | Visor glass (GPU) | Extra VRAM | Notes |
 |---|---|---|---|
-| Low | 2.15 ms | — | |
+| Low | 2.03 ms | — | |
 | Medium | +0.09 ms | +0.1 GB | |
-| **High** | +0.23 ms | +0.1 GB | **recommended** |
-| Very High | +0.63 ms | +0.4 GB | |
-| Ultra | +4.24 ms | +1.8 GB | not for GPUs under 8 GB |
+| **High** | +0.26 ms | +0.2 GB | **recommended** |
+| Very High | +0.54 ms | +0.4 GB | |
+| Ultra | +3.48 ms | +1.8 GB | not for GPUs under 8 GB |
 
-- **Blur quality:** Low → High adds 0.25–0.55 ms.
-- **Rain simulation:** about 1.6 ms of CPU and 1.6 ms of GPU while it rains, at any quality. It sleeps when the visor is dry.
+- **Blur quality:** Low → High adds 0.3–0.4 ms, and about 0.9 ms with Ultra optics.
+- **Rain simulation:** about 0.4 ms of CPU and 1.5 ms of GPU while it rains, at any quality. On CSP 0.3.1 it took about 1.9 ms of CPU (measured with RealVisor 0.13.3). It sleeps when the visor is dry.
 - Render scale and the DLSS mode are your own settings, and they decide most of the frame time.
+
+> **How exact are these numbers?** A replay does not store RealVisor's own simulation. The rain on the visor and the small random head movements (including glances at the mirrors) are computed again on every playback, so no two runs are identical, even with the same replay, view and FOV. In our test runs at one optics quality (with different blur settings), the GPU frame time differed by up to about 0.7 ms and the average by up to about 8 fps. Each setting was measured once, not hundreds of times, so read the table as a guide: small differences between rows can be run-to-run variation.
+
+### Choosing the optics quality
+
+- **Watch the video memory first.** When the game runs out of VRAM, or the GPU reaches its limit, performance does not fall step by step: it can drop suddenly, by tens of fps. This can happen at any quality, even with High optics and Low blur, because the track, the cars and your other settings use the same memory.
+- **Ultra reaches that point soonest.** In our test it used 6.68 GB of the 6.69 GB available to the game on an 8 GB card. The heavier the track and the more cars, the less room is left.
+- **Leave some room.** CSP's *Render Stats* app shows the memory in use and the budget. If they are close, or the fps suddenly drops, choose a lower optics quality.
+- **You will rarely miss the higher settings.** Most real visor reflections are soft and blurry, so the difference between the qualities is often hard to see. **High** is a good choice for most PCs, and lower settings still look right.
 
 ## Customize (advanced)
 
