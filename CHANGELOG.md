@@ -2,6 +2,28 @@
 
 All notable changes to RealVisor releases. Versions follow the app's `manifest.ini`.
 
+## 0.14.0-preview2 — 2026-12-27
+
+**Preview release.** It needs **CSP 0.3.2-preview76 (build 4382) or newer**. With an older CSP, stay on 0.13.3.
+
+### Changed
+
+- **Closed cars in the rain are faster.** The rain simulation now sleeps while the visor is dry and no rain can reach it, and the out-of-focus drops are not calculated either. In our test this saves about 1.2 ms of GPU time (Porsche 992 GT3 R, parked in heavy rain, High optics).
+- Lando Norris @Las Vegas design: the tint for dark weather is lighter and more neutral.
+
+### Fixed
+
+- In a closed car the visor no longer starts wet. It took the rain for a moment when the app started, and those drops stayed for a long time.
+- **Cars with a windscreen:** the visor's inner reflection, including the sky and the track in it, is now laid over the rain water on the windows. Before, drops and streaks cut dark holes into it. This does not work in VR.
+- In a closed car the visor's inner reflection no longer shows the sky through the roof. The car's own interior now blocks it, and the sky only shows through the windows.
+- In a closed car the reflected face and helmet interior are now lit by the car's interior, not by the open sky. They stayed bright even in front of a dark roof.
+- The reflected face no longer has hard-edged, angular shading.
+
+### Known limits
+
+- The limits of 0.14.0-preview1 still apply, except the known issue in closed cars.
+- At night, under track lights, the reflected face is hard to see. This is still being worked on.
+
 ## 0.14.0-preview1 — 2026-12-27
 
 **Preview release.** It needs **CSP 0.3.2-preview76 (build 4382) or newer**. With an older CSP, stay on 0.13.3.
@@ -32,7 +54,7 @@ All notable changes to RealVisor releases. Versions follow the app's `manifest.i
 
 - Performance can drop suddenly, by tens of fps, when the game runs out of video memory or the GPU reaches its limit. Ultra optics gets there soonest, but it can happen at any quality. Choose a quality that leaves some VRAM free; see *Choosing the optics quality* in the README.
 - In cars with a windscreen, the new edge, tint and drop effects add about 1.1 ms of GPU time in our test (Porsche 992 GT3 R, parked in heavy rain, High optics). The cost while driving has not been measured.
-- **Known issue in closed cars:** the visor can get wet for a moment when the app starts, and those drops stay for a long time. The rain simulation also keeps running although no more rain reaches the visor, which costs GPU time for nothing. A fix is planned for the next preview.
+- **Known issue in closed cars:** the visor can get wet for a moment when the app starts, and those drops stay for a long time. The rain simulation also keeps running although no more rain reaches the visor, which costs GPU time for nothing. Fixed in 0.14.0-preview2.
 - The first start after the update takes longer, because the shaders are compiled again. Wait until the visor looks complete before you drive or measure the frame rate.
 
 ## 0.13.3 — 2026-12-26
