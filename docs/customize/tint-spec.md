@@ -1,6 +1,8 @@
 # Tint values
 
-The **tint** is the glass of the visor: how much light passes through, and, if it has one, the colour of its mirror (iridium) coating. You choose it in **Config → Visor → Visor tint**. A visor profile can also bring its own tints in its `[TINT]` section; those are what **Default** draws.
+The **tint** is the glass of the visor: how much light passes through, and, if it has one, the colour of its mirror (iridium) coating. You choose it in **Config → Visor → Visor tint**. A visor profile can also bring its own tints in its `[TINT]` section; those are what **Auto (weather)**, **Default**, **Sunny** and **Not sunny** draw.
+
+> This page describes **0.14.0-preview3 and newer**. Older versions, including 0.13.3, have no Sunny and Not sunny choices, and Auto is a separate switch: with it on, `NOT_SUNNY` is drawn in weather that is not sunny, whatever tint is chosen. The `[TINT]` lines themselves are written the same way.
 
 ## The `[TINT]` section
 
@@ -13,11 +15,11 @@ NOT_SUNNY = custom: tint 0.952 1.000 1.000; mirror 0.050 0.050 0.050; mirror_in 
 
 | Key | When it is drawn |
 |---|---|
-| `DEFAULT` | **Default** is chosen and **Auto (weather)** is off. |
-| `SUNNY` | **Default** is chosen, Auto is on, and the weather is sunny. |
-| `NOT_SUNNY` | Auto is on and the weather is not sunny, **whatever tint is chosen**. A clear visor for rain and night. |
+| `DEFAULT` | **Default** is chosen. |
+| `SUNNY` | **Sunny** is chosen, or **Auto (weather)** is chosen and the weather is sunny. |
+| `NOT_SUNNY` | **Not sunny** is chosen, or Auto is chosen and the weather is not sunny. A clear visor for rain and night. |
 
-Any key you leave out uses the common value:
+If `SUNNY` or `NOT_SUNNY` is missing, the profile's `DEFAULT` is used. If that is missing too, the common value is used:
 
 | Key | Common value |
 |---|---|
@@ -94,22 +96,25 @@ SUNNY = custom: tint 0.35 0.33 0.33; mirror 0.36 0.08 0.10; mirror2 0.08 0.12 0.
 
 ## Auto (weather)
 
-With **Auto (weather)** on, the visor changes with the weather.
+**Auto (weather)** is one of the tint choices. With it, the visor changes with the weather.
 
 - **Sunny** means a clear sky or few or scattered clouds, no rain, and the sun at least 7° above the horizon.
 - To switch back to not sunny, it takes rain above 0.02 or the sun below 3°. The gap between these thresholds stops the visor from flickering at dusk.
-- A change has to last for the **hold** time (default 5 s, 0–120 s) before the visor follows. The first decision, at the start of a session or when you turn Auto on, takes effect at once.
+- A change has to last for the **hold** time (0–120 s, default 0: at once) before the visor follows. The first decision, at the start of a session or when you choose Auto, always takes effect at once.
 
 What is drawn:
 
 | You chose | Sunny | Not sunny |
 |---|---|---|
-| Default | profile `SUNNY` | profile `NOT_SUNNY` |
-| Any other tint | that tint | profile `NOT_SUNNY` |
+| Auto (weather) | profile `SUNNY` | profile `NOT_SUNNY` |
+| Default | profile `DEFAULT` | profile `DEFAULT` |
+| Sunny | profile `SUNNY` | profile `SUNNY` |
+| Not sunny | profile `NOT_SUNNY` | profile `NOT_SUNNY` |
+| Any other tint | that tint | that tint |
 
 ## Where the choice is kept
 
-The tint you choose is saved for each car and skin. A car or skin with no saved choice uses the last tint you chose. The profile's `[TINT]` values are read each time the profile is loaded; they are never copied into your settings.
+The tint you choose, Auto included, is saved for each car and skin. A car or skin with no saved choice uses the last tint you chose. The profile's `[TINT]` values are read each time the profile is loaded; they are never copied into your settings.
 
 ## Older keys
 

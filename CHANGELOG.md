@@ -2,6 +2,40 @@
 
 All notable changes to RealVisor releases. Versions follow the app's `manifest.ini`.
 
+## 0.14.0-preview3 — 2026-12-28
+
+**Preview release.** It needs **CSP 0.3.2-preview76 (build 4382) or newer**. With an older CSP, stay on 0.13.3.
+
+### New
+
+- **Shortcut keys.** The new **Binding** tab assigns keys, wheel buttons or gamepad buttons: RealVisor on / off, the visor tint, and the Transform profile. Nothing is assigned by default.
+- **Auto (weather) is now one of the tint choices,** next to two new ones: **Sunny** and **Not sunny** draw the design's tints whatever the weather is.
+- **The visor design is kept per car and skin,** like the tint. A car or skin without its own choice uses the last design you picked.
+
+### Changed
+
+- **Spray behind other cars is steadier and reaches further.** Before, it came in bursts with dry gaps. Now each car ahead throws its own spray, and it still reaches you from about 100 m behind.
+- **Heavy drops gather water.** At lower speeds, a heavy drop of spray collects the small drops around it into one large drop. At high speed the airflow still breaks it up. Wiped lanes fill with fine drops again.
+- **New impact splashes.** Drops that hit the visor break into soft, separate pieces of water instead of a jagged ring. Small impacts stay small.
+- **Drops fit their surroundings better.** Their edges are no longer too bright in front of dark parts, and trails have a smoother profile.
+- **Drizzle and light rain put less water on the visor.** They were almost as wet as normal rain.
+- **At night, track lights light the reflected face** from the side they are on. The reflected fabric and balaclava now match the look of the real ones.
+- **Some GPU costs are lower:** about 0.2 ms with water on the visor, 0.15 ms with a dry visor, and 0.08 ms in cars with a windscreen. Each was measured on its own, on an RTX 3070. The new rain effects have their own cost, so this is not the total difference from preview2.
+- If you used Auto together with a tint of your own, that mix is gone: Auto always draws the design's tints, and a tint you choose is drawn in any weather. With Auto on, your choice becomes **Auto (weather)** after the update.
+- New default values, including cameras and visor positions of the tuned cars. RealVisor asks once whether to use them.
+
+### Fixed
+
+- **Extra FX TAA without an upscaler** no longer freezes, distorts or darkens the picture until it is black. It is still not recommended: the drops can sparkle heavily.
+- **MSAA** no longer freezes or distorts the picture. MSAA is still not supported: the visor is not drawn while it is on, and the app's top line says why.
+
+### Known limits
+
+- The first start after the update takes longer, because the shaders are compiled again. The visor can stay without water until that is done.
+- **Depth of field looks stronger and grainier at a low internal resolution.** The blur is set in pixels of the internal resolution, so the same value covers more of the picture at 1920 × 1080 with DLSS than at a higher resolution. Lower **Depth of field** if the drops look too blurred.
+- Not checked in this version: night races in the rain, cars with a windscreen other than the Porsche 992 GT3 R, and VR.
+- The limits of 0.14.0-preview1 still apply, except the known issue in closed cars.
+
 ## 0.14.0-preview2 — 2026-12-27
 
 **Preview release.** It needs **CSP 0.3.2-preview76 (build 4382) or newer**. With an older CSP, stay on 0.13.3.

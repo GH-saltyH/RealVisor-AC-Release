@@ -15,7 +15,7 @@
 
 **Latest release:** [RealVisor 0.13.3](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
 
-**Preview release:** [RealVisor 0.14.0-preview2](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/tag/v0.14.0-preview2), only for **CSP 0.3.2-preview76 (build 4382) or newer**. It is for trying new features early and is less tested. If you use an older CSP, install the latest release above.
+**Preview release:** [RealVisor 0.14.0-preview3](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/tag/v0.14.0-preview3), only for **CSP 0.3.2-preview76 (build 4382) or newer**. It is for trying new features early and is less tested. If you use an older CSP, install the latest release above.
 
 > **RealVisor is still in development and is not finished.** Please read the [known issues](#known-issues) before you install it.
 
@@ -28,6 +28,7 @@
 | **Visor optics** | Out-of-focus visor edge and housing, the inner reflection of the driver's face and helmet, sun and headlight ghosts, coating and scratches. Everything is seen through a model of the eye that focuses far away. |
 | **Rain on the visor (RainFX2)** | Simulated drops that grow, merge, run with the wind and leave trails. Drop sizes follow the rain rate, and spray from the cars ahead adds mist. The visor dries when the rain stops. Rain stops below 0 °C, matching CSP's snow. |
 | **Visor tint** | Clear, smoke, iridium and custom tints. Each tint changes both what you see through the visor and how the visor looks from outside. **Auto** switches the tint with the weather and the sun. Your choice is kept per car and skin. |
+| **Shortcut keys** (preview) | Keys, wheel buttons or gamepad buttons for RealVisor on / off, the visor tint and the Transform profile. |
 | **Visor designs** | Twelve designs ship, some with real metal, glitter and hologram foil. Visor profiles change the band, shell, wings, screws and interior fabric. You can make your own and share them. |
 | **NeckFX cockpit camera** | A cockpit camera that moves your head with the car: G forces, bumps, the look into corners, neck sway and glances at cars alongside. Its strength is adjustable. |
 | **Per-car fit** | The visor position, camera and neck pivot are saved per car. Nine cars come tuned: five 2026 F1 cars and four Porsches. The preview adds two more 2026 F1 cars. |
@@ -49,12 +50,14 @@
 - A weather script with rain. **Pure** is recommended; RealVisor was tested with Pure and its rain.
 - A GPU with **8 GB of VRAM** for the Ultra optics quality. Lower qualities need less (see [Performance](#performance)).
 
+<a id="known-issues"></a>
+
 ## Known issues  🚨 IMPORTANT 🚨
 
 - **In development.** The rain (RainFX2) and the conditions in which some features work are still being developed and may change.
 - **Possible crash when rendering restarts.** The game can crash if rendering restarts while the visor optics are being drawn, especially in the cockpit view through the visor. Be careful with anything that restarts it: the DLSS mode, render scale, sharpness and similar settings. Set them before you drive.
-- **Extra FX TAA is not recommended.** With TAA and no upscaler, the drops on the visor can sparkle and flicker heavily. The many tiny drops make it worse, and no RealVisor setting removes it. This comes from how TAA works together with the visor, and we do not expect to be able to fix it. Use an upscaler such as **DLSS** instead, or SMAA. In versions up to 0.14.0-preview2, TAA without an upscaler can also freeze, distort or darken the picture until it is black.
-- **MSAA is not supported.** Set **MSAA** to **Off** in the video settings (Content Manager) and restart the game, also when you use DLSS, FSR 3 or XeSS. With MSAA on, CSP gives apps the picture of the previous frame. In versions up to 0.14.0-preview2 the picture then freezes and distorts, and moving parts such as the steering wheel leave a blurred trail.
+- **Extra FX TAA is not recommended.** With TAA and no upscaler, the drops on the visor can sparkle and flicker heavily. The many tiny drops make it worse, and no RealVisor setting removes it. This comes from how TAA works together with the visor, and we do not expect to be able to fix it. Use an upscaler such as **DLSS** instead, or SMAA. In versions up to 0.14.0-preview2, TAA without an upscaler can also freeze, distort or darken the picture until it is black; 0.14.0-preview3 fixes that part.
+- **MSAA is not supported.** Set **MSAA** to **Off** in the video settings (Content Manager) and restart the game, also when you use DLSS, FSR 3 or XeSS. With MSAA on, CSP gives apps the picture of the previous frame. In versions up to 0.14.0-preview2 the picture then freezes and distorts, and moving parts such as the steering wheel leave a blurred trail. From 0.14.0-preview3 on, the visor is not drawn while MSAA is on, and the app's top line says why.
 - **No visor tint on windscreen water and wipers.** In cars with a windscreen, the game draws the water, wiper streaks and other windscreen effects after the visor. In first person they appear on top of the visor tint, so those areas look untinted. The visor's blur and edge refraction do not affect them either. The preview release fixes the tint, the edge refraction and the visor's inner reflection, but not in VR; the blur away from the edge still does not reach them.
 - **Not tested with other mods or on many systems.** Conflicts with other mods, and stability on different hardware and setups, have not been checked.
 
@@ -104,14 +107,15 @@ Delete the two folders above.
 
 ## Quick start
 
-The app window has three tabs.
+The app window has three tabs, and the preview adds a fourth, **Binding**.
 
 - **Config**
-  - **Visor:** choose the visor design and the tint. Turn **Auto (weather)** on for a sunny / not sunny tint. **hold** sets how long the weather must stay the same before the tint changes.
+  - **Visor:** choose the visor design and the tint. **Auto (weather)** follows the weather with a sunny / not sunny tint; in the preview it is one of the tint choices, in 0.13.3 a separate switch. **hold** sets how long the weather must stay the same before the tint changes.
   - **Image:** visor reflections, optics quality, depth of field, blur quality, tear-off film.
   - **Rain:** rain on the visor, rain on the helmet shell.
 - **Camera override:** what the visor follows in each game camera. This tab also has the driver neck anchor for outside views, NeckFX camera control and **NeckFX strength** (100 % = as tuned, 0 % = still).
 - **Transform:** fit the visor position for the current car.
+- **Binding** (preview): click a field, then press a key or a wheel / gamepad button. To clear a field, hover over it and press Delete. Nothing is assigned by default.
 
 The top line shows the version, the active profile and whether the NeckFX camera is running.
 
@@ -140,6 +144,19 @@ The table shows the cost of the visor glass for each optics quality, with blur q
 - **Blur quality:** Low → High adds 0.3–0.4 ms, and about 0.9 ms with Ultra optics.
 - **Rain simulation:** about 0.4 ms of CPU and 1.5 ms of GPU while it rains, at any quality. On CSP 0.3.1 it took about 1.9 ms of CPU (measured with RealVisor 0.13.3). It sleeps when the visor is dry.
 - Render scale and the DLSS mode are your own settings, and they decide most of the frame time.
+
+**The whole app, on and off:** RealVisor 0.14.0-preview3 on the same PC, an open-wheel car in the rain, DLSS at 33 % of the output resolution. Each value was read once, at one spot.
+
+| Output resolution | RealVisor | Frame time |
+|---|---|---|
+| 3240 × 1823 | off | 7.3 ms |
+| 3240 × 1823 | on, without rain on the visor | 8.9 ms |
+| 3240 × 1823 | on, with rain on the visor | 10.3 ms |
+| 2560 × 1440 | on, with rain on the visor | about 8.6 ms |
+| 1920 × 1080 | on, with rain on the visor | about 7.5 ms |
+
+- **Without DLSS or another upscaler** the cost is higher, because the visor is drawn at the full resolution. Expect this on older GPUs, even at 1920 × 1080.
+- **Depth of field** is set in pixels of the internal resolution. The same value looks stronger and grainier at a lower resolution, so lower it there if the drops look too blurred.
 
 > **How exact are these numbers?** A replay does not store RealVisor's own simulation. The rain on the visor and the small random head movements (including glances at the mirrors) are computed again on every playback, so no two runs are identical, even with the same replay, view and FOV. In our test runs at one optics quality (with different blur settings), the GPU frame time differed by up to about 0.7 ms and the average by up to about 8 fps. Each setting was measured once, not hundreds of times, so read the table as a guide: small differences between rows can be run-to-run variation.
 
