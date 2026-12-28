@@ -17,6 +17,8 @@
 
 **Preview release:** [RealVisor 0.14.0-preview3](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/tag/v0.14.0-preview3), only for **CSP 0.3.2-preview76 (build 4382) or newer**. It is for trying new features early and is less tested. If you use an older CSP, install the latest release above.
 
+> **CSP 0.3.2-preview81 (build 4387) works too.** We checked 0.14.0-preview3 with it: the visor inside and outside, the reflections, and the water and blur look the same as with preview76. It changes nothing in RealVisor itself, but it fixes a common CSP crash in preview76, so we suggest it for stability. RealVisor needs no update.
+
 > **RealVisor is still in development and is not finished.** Please read the [known issues](#known-issues) before you install it.
 
 ---
