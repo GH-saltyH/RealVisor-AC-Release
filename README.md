@@ -128,14 +128,15 @@ A car that is not tuned starts with the values of another car, so the visor can 
 
 1. **Check that the visor is on.** In **Transform**, **Enable Real Visor** must be ticked.
 2. **Choose what the visor follows.** In **Camera override → Camera profile mapping**, the current camera is marked with `>`. Its setting must not be **Hidden (visor off)**. Try **Game camera + offset** and **Driver neck**, and keep the one that fits better.
-3. **Move the visor.** In **Transform → Camera Local Offset**, change **Offset X**, **Offset Y** and **Offset Z** in small steps until the visor surrounds your view.
-4. **Move the camera if needed.** In **Camera override → NeckFX (Cockpit Camera) → Cockpit camera control**, tick **Control the cockpit camera from RealVisor** and change **side**, **forward** and **up**. This needs the [NeckFX camera](#set-up-the-neckfx-camera).
+3. **Move the visor.** In **Transform → Camera Local Offset**, change **Offset X**, **Offset Y** and **Offset Z** in small steps until the visor surrounds your view. If it looks turned or tilted, correct **Pitch**, **Yaw** and **Roll** under **Axis Correction**.
+4. **Move the camera if needed.** In **Camera override → NeckFX (Cockpit Camera) → Cockpit camera control**, tick **Control the cockpit camera from RealVisor** and change **side**, **forward**, **up**, **pitch**, **roll** and **yaw**. This needs the [NeckFX camera](#set-up-the-neckfx-camera).
 
 #### Why is there no automatic fit?
 
 Assetto Corsa has no common standard for where the driver's head is, and it does not tell apps where a helmet should sit around the camera.
 
-- **The cockpit camera is only a point in the car.** The author of each car chooses it for a good view of the cockpit. It does not have to match the eyes of the driver model.
+- **The cockpit camera is not the driver's eye.** It is a point that the author of each car chose freely for a good view of the cockpit. Measured from the driver's neck, it is often not where the eyes of that head would be.
+- **The directions do not line up either.** In almost every car, the camera and the driver's neck do not both point straight ahead: yaw (left / right), pitch (up / down) or roll (tilt to the side) is off. Moving the visor to the right place is then not enough, it also has to be turned.
 - **The driver model is separate from the camera.** Its size, seating position and pose differ from car to car. RealVisor can read the position of the camera and of the driver's neck, but the distance between them is different in every car, and nothing in the game says which of the two is right for the visor.
 - **The game never needed them to match.** The driver's head is normally not shown in the cockpit view, so a car can look perfect without a visor and still have its camera in front of, above or inside the driver's head.
 - **You can move the camera too.** Your own seat position, field of view and NeckFX settings change the view again.
