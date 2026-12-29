@@ -33,7 +33,7 @@
 | **Shortcut keys** (preview) | Keys, wheel buttons or gamepad buttons for RealVisor on / off, the visor tint and the Transform profile. |
 | **Visor designs** | Twelve designs ship, some with real metal, glitter and hologram foil. Visor profiles change the band, shell, wings, screws and interior fabric. You can make your own and share them. |
 | **NeckFX cockpit camera** | A cockpit camera that moves your head with the car: G forces, bumps, the look into corners, neck sway and glances at cars alongside. Its strength is adjustable. |
-| **Per-car fit** | The visor position, camera and neck pivot are saved per car. Nine cars come tuned: five 2026 F1 cars and four Porsches. The preview adds two more 2026 F1 cars. |
+| **Per-car fit** | The visor position, camera and neck pivot are saved per car. Seven cars come tuned: five 2026 F1 cars, the Porsche 919 Street and the Porsche 992 GT3 R. The preview adds two more 2026 F1 cars. In every other car, [fit the visor yourself](#fit-the-visor-to-your-car). |
 
 ### The visor from outside
 
@@ -58,6 +58,7 @@
 
 - **In development.** The rain (RainFX2) and the conditions in which some features work are still being developed and may change.
 - **Possible crash when rendering restarts.** The game can crash if rendering restarts while the visor optics are being drawn, especially in the cockpit view through the visor. Be careful with anything that restarts it: the DLSS mode, render scale, sharpness and similar settings. Set them before you drive.
+- **Most cars need a manual fit.** RealVisor does not find the visor position by itself. Every car has a different head position, so in a car that is not tuned the visor can sit in the wrong place or outside your view. No original Kunos car is tuned yet. See [Fit the visor to your car](#fit-the-visor-to-your-car).
 - **Extra FX TAA is not recommended.** With TAA and no upscaler, the drops on the visor can sparkle and flicker heavily. The many tiny drops make it worse, and no RealVisor setting removes it. This comes from how TAA works together with the visor, and we do not expect to be able to fix it. Use an upscaler such as **DLSS** instead, or SMAA. In versions up to 0.14.0-preview2, TAA without an upscaler can also freeze, distort or darken the picture until it is black; 0.14.0-preview3 fixes that part.
 - **MSAA is not supported.** Set **MSAA** to **Off** in the video settings (Content Manager) and restart the game, also when you use DLSS, FSR 3 or XeSS. With MSAA on, CSP gives apps the picture of the previous frame. In versions up to 0.14.0-preview2 the picture then freezes and distorts, and moving parts such as the steering wheel leave a blurred trail. From 0.14.0-preview3 on, the visor is not drawn while MSAA is on, and the app's top line says why.
 - **No visor tint on windscreen water and wipers.** In cars with a windscreen, the game draws the water, wiper streaks and other windscreen effects after the visor. In first person they appear on top of the visor tint, so those areas look untinted. The visor's blur and edge refraction do not affect them either. The preview release fixes the tint, the edge refraction and the visor's inner reflection, but not in VR; the blur away from the edge still does not reach them.
@@ -116,10 +117,30 @@ The app window has three tabs, and the preview adds a fourth, **Binding**.
   - **Image:** visor reflections, optics quality, depth of field, blur quality, tear-off film.
   - **Rain:** rain on the visor, rain on the helmet shell.
 - **Camera override:** what the visor follows in each game camera. This tab also has the driver neck anchor for outside views, NeckFX camera control and **NeckFX strength** (100 % = as tuned, 0 % = still).
-- **Transform:** fit the visor position for the current car.
+- **Transform:** [fit the visor position](#fit-the-visor-to-your-car) for the current car.
 - **Binding** (preview): click a field, then press a key or a wheel / gamepad button. To clear a field, hover over it and press Delete. Nothing is assigned by default.
 
 The top line shows the version, the active profile and whether the NeckFX camera is running.
+
+### Fit the visor to your car
+
+A car that is not tuned starts with the values of another car, so the visor can be off or not in view at all. Sit in the cockpit view and go through these steps. The values are saved per car.
+
+1. **Check that the visor is on.** In **Transform**, **Enable Real Visor** must be ticked.
+2. **Choose what the visor follows.** In **Camera override → Camera profile mapping**, the current camera is marked with `>`. Its setting must not be **Hidden (visor off)**. Try **Game camera + offset** and **Driver neck**, and keep the one that fits better.
+3. **Move the visor.** In **Transform → Camera Local Offset**, change **Offset X**, **Offset Y** and **Offset Z** in small steps until the visor surrounds your view.
+4. **Move the camera if needed.** In **Camera override → NeckFX (Cockpit Camera) → Cockpit camera control**, tick **Control the cockpit camera from RealVisor** and change **side**, **forward** and **up**. This needs the [NeckFX camera](#set-up-the-neckfx-camera).
+
+#### Why is there no automatic fit?
+
+Assetto Corsa has no common standard for where the driver's head is, and it does not tell apps where a helmet should sit around the camera.
+
+- **The cockpit camera is only a point in the car.** The author of each car chooses it for a good view of the cockpit. It does not have to match the eyes of the driver model.
+- **The driver model is separate from the camera.** Its size, seating position and pose differ from car to car. RealVisor can read the position of the camera and of the driver's neck, but the distance between them is different in every car, and nothing in the game says which of the two is right for the visor.
+- **The game never needed them to match.** The driver's head is normally not shown in the cockpit view, so a car can look perfect without a visor and still have its camera in front of, above or inside the driver's head.
+- **You can move the camera too.** Your own seat position, field of view and NeckFX settings change the view again.
+
+A visor sits only a few centimetres from the eye, so even a small difference is easy to see. That is why RealVisor starts with general values, and each car has to be fitted by eye once.
 
 ## Performance
 
@@ -183,6 +204,11 @@ A profile you made yourself is yours to share. Share your own files, not RealVis
 
 ## FAQ
 
+- **The visor does not appear.** Go through these points in order:
+  1. Wait until the shaders are compiled ([The first start takes longer](#the-first-start-takes-longer)).
+  2. Look at the top line of the app. If it shows a warning, hover over it to read the reason.
+  3. Turn **MSAA** off ([Known issues](#known-issues)).
+  4. Fit the position ([Fit the visor to your car](#fit-the-visor-to-your-car)). If you have one of the tuned cars, try it first: if the visor appears there, only the position in your car is wrong.
 - **The visor does not move with my head.** Choose **Real Visor** as the NeckFX cockpit camera script ([Set up the NeckFX camera](#set-up-the-neckfx-camera)).
 - **Nothing changes after I edited a shader or texture.** Check `Documents/Assetto Corsa/logs/custom_shaders_patch.log`. Shader errors fail silently in game.
 
