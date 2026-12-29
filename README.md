@@ -127,9 +127,21 @@ The top line shows the version, the active profile and whether the NeckFX camera
 A car that is not tuned starts with the values of another car, so the visor can be off or not in view at all. Sit in the cockpit view and go through these steps. The values are saved per car.
 
 1. **Check that the visor is on.** In **Transform**, **Enable Real Visor** must be ticked.
-2. **Choose what the visor follows.** In **Camera override → Camera profile mapping**, the current camera is marked with `>`. Its setting must not be **Hidden (visor off)**. Try **Game camera + offset** and **Driver neck**, and keep the one that fits better.
+2. **Choose what the visor follows.** In **Camera override → Camera profile mapping**, the current camera is marked with `>`. Its setting must not be **Hidden (visor off)**. Try **Game camera + offset** and **Driver neck**, and keep the one that fits better. If you cannot see the visor with either, [bring it to the camera](#if-you-cannot-find-the-visor) first.
 3. **Move the visor.** In **Transform → Camera Local Offset**, change **Offset X**, **Offset Y** and **Offset Z** in small steps until the visor surrounds your view. If it looks turned or tilted, correct **Pitch**, **Yaw** and **Roll** under **Axis Correction**.
 4. **Move the camera if needed.** In **Camera override → NeckFX (Cockpit Camera) → Cockpit camera control**, tick **Control the cockpit camera from RealVisor** and change **side**, **forward**, **up**, **pitch**, **roll** and **yaw**. This needs the [NeckFX camera](#set-up-the-neckfx-camera).
+
+#### If you cannot find the visor
+
+Put the visor on the camera with every offset at 0, then move it from there. Note your old values first if you want to go back.
+
+1. **Attach it to the camera.** In **Camera override → Camera profile mapping**, set the current camera (`>`) to **Game camera + offset**.
+2. **Reset the camera.** In **Camera override → NeckFX (Cockpit Camera) → Cockpit camera control**, press **Zero**. The default camera offsets are not 0: they belong to another car.
+3. **Use the values as they are.** In **Transform**, set **Transform apply (this profile)** to **1: values as stored**. This is important: with mode 3, the default, the visor stays at the driver's neck even when it is attached to the camera.
+4. **Set the visor to 0.** In **Transform**, set **Pitch**, **Yaw**, **Roll** and **Offset X / Y / Z** to 0, and **Scale** to 1.
+5. **Move it into place.** The visor is now right at the camera, but about 12 cm too high, because its zero point is the neck and not the eyes. Lower **Offset Y** to between -0.08 and -0.12, then adjust the rest in small steps.
+
+> **Camera offsets are added to your own seat position.** RealVisor does not replace the game's cockpit camera. It starts from the seat position of the car, including any change you saved in the game, and adds its own offsets. If you have already moved the seat, the camera moves on from there, so the same values give a different view than on another PC. For a clean start, reset the seat position in the game first. The offsets of the NeckFX script itself are not added while **Control the cockpit camera from RealVisor** is on.
 
 #### Why is there no automatic fit?
 
@@ -209,7 +221,7 @@ A profile you made yourself is yours to share. Share your own files, not RealVis
   1. Wait until the shaders are compiled ([The first start takes longer](#the-first-start-takes-longer)).
   2. Look at the top line of the app. If it shows a warning, hover over it to read the reason.
   3. Turn **MSAA** off ([Known issues](#known-issues)).
-  4. Fit the position ([Fit the visor to your car](#fit-the-visor-to-your-car)). If you have one of the tuned cars, try it first: if the visor appears there, only the position in your car is wrong.
+  4. Bring the visor to the camera ([If you cannot find the visor](#if-you-cannot-find-the-visor)), then [fit it to your car](#fit-the-visor-to-your-car). If you have one of the tuned cars, try it first: if the visor appears there, only the position in your car is wrong.
 - **The visor does not move with my head.** Choose **Real Visor** as the NeckFX cockpit camera script ([Set up the NeckFX camera](#set-up-the-neckfx-camera)).
 - **Nothing changes after I edited a shader or texture.** Check `Documents/Assetto Corsa/logs/custom_shaders_patch.log`. Shader errors fail silently in game.
 
