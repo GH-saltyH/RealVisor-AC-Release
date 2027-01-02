@@ -19,7 +19,7 @@ Write `[FABRIC]` as a section of its own, after the last key of the section befo
 
 ## Templates
 
-<img src="../../images/fabric_templates.jpg" width="900" alt="The eight fabric templates at the same scale">
+<a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/fabric_templates.jpg"><img src="../../images/fabric_templates.jpg" width="900" alt="The eight fabric templates at the same scale"></a>
 
 *Each square is 40 mm wide, at the template's own scale and in the same colour. Preview made from the shipped textures, not a game screenshot.*
 
@@ -69,7 +69,7 @@ detailUVMultiplier = 55
 3. Let each colour run about 8 pixels past the edge of its part, so no gap shows at the seams.
 4. Save it as a PNG in your profile folder.
 
-<img src="../../images/fabric_uv_layout.png" width="700" alt="The BODY_FABRIC_TRACE UV layout with the name of each part">
+<a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/fabric_uv_layout.png"><img src="../../images/fabric_uv_layout.png" width="700" alt="The BODY_FABRIC_TRACE UV layout with the name of each part"></a>
 
 *L and R are the driver's left and right.*
 

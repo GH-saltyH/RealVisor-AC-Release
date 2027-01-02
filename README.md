@@ -4,20 +4,29 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="images/cockpit_rain.jpg" alt="Rain on the visor, cockpit view"></td>
-    <td width="50%"><img src="images/cockpit_heavy_rain.jpg" alt="Heavy rain and spray behind another car"></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/cockpit_rain.jpg"><img src="images/cockpit_rain.jpg" alt="Rain on the visor, cockpit view"></a></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/cockpit_heavy_rain.jpg"><img src="images/cockpit_heavy_rain.jpg" alt="Heavy rain and spray behind another car"></a></td>
   </tr>
   <tr>
-    <td width="50%"><img src="images/cockpit_sun_ghost.jpg" alt="Sun ghost and the visor edge out of focus"></td>
-    <td width="50%"><img src="images/cockpit_dusk.jpg" alt="Dusk through a dirty visor"></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/cockpit_sun_ghost.jpg"><img src="images/cockpit_sun_ghost.jpg" alt="Sun ghost and the visor edge out of focus"></a></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/cockpit_dusk.jpg"><img src="images/cockpit_dusk.jpg" alt="Dusk through a dirty visor"></a></td>
   </tr>
 </table>
 
 **Latest release:** [RealVisor 0.13.3](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/latest) · [Changelog](CHANGELOG.md) · [License](LICENSE.txt)
 
-**Preview release:** [RealVisor 0.14.0-preview3](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/tag/v0.14.0-preview3), only for **CSP 0.3.2-preview76 (build 4382) or newer**. It is for trying new features early and is less tested. If you use an older CSP, install the latest release above.
+**Preview release:** [RealVisor 0.14.0-preview4](https://github.com/GH-saltyH/RealVisor-AC-Release/releases/tag/v0.14.0-preview4), only for **CSP 0.3.2-preview76 (build 4382) or newer**. It is for trying new features early and is less tested. If you use an older CSP, install the latest release above.
 
-> **CSP 0.3.2-preview81 (build 4387) works too.** We checked 0.14.0-preview3 with it: the visor inside and outside, the reflections, and the water and blur look the same as with preview76. It changes nothing in RealVisor itself, but it fixes a common CSP crash in preview76, so we suggest it for stability. RealVisor needs no update.
+> **We suggest CSP 0.3.2-preview81 (build 4387).** 0.14.0-preview4 was developed and tested with it. It also fixes a common CSP crash in preview76.
+
+**New in 0.14.0-preview4:** the water on the visor flows, tears and closes into a film.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/preview4_cockpit_drops.jpg"><img src="images/preview4_cockpit_drops.jpg" alt="0.14.0-preview4: fine and large drops on the visor, cockpit view"></a></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/preview4_cockpit_film.jpg"><img src="images/preview4_cockpit_film.jpg" alt="0.14.0-preview4: a film of water over the visor, cockpit view"></a></td>
+  </tr>
+</table>
 
 > **RealVisor is still in development and is not finished.** Please read the [known issues](#known-issues) before you install it.
 
@@ -29,19 +38,20 @@
 |---|---|
 | **Visor optics** | Out-of-focus visor edge and housing, the inner reflection of the driver's face and helmet, sun and headlight ghosts, coating and scratches. Everything is seen through a model of the eye that focuses far away. |
 | **Rain on the visor (RainFX2)** | Simulated drops that grow, merge, run with the wind and leave trails. Drop sizes follow the rain rate, and spray from the cars ahead adds mist. The visor dries when the rain stops. Rain stops below 0 °C, matching CSP's snow. |
+| **Flowing water and spray drops** (preview) | A new model of the water: hits spread and tear, drops join and run with the air, steady spray closes into a film. Drops of spray fly toward you and shatter on the bodywork. Both can be switched off. |
 | **Visor tint** | Clear, smoke, iridium and custom tints. Each tint changes both what you see through the visor and how the visor looks from outside. **Auto** switches the tint with the weather and the sun. Your choice is kept per car and skin. |
 | **Shortcut keys** (preview) | Keys, wheel buttons or gamepad buttons for RealVisor on / off, the visor tint and the Transform profile. |
 | **Visor designs** | Twelve designs ship, some with real metal, glitter and hologram foil. Visor profiles change the band, shell, wings, screws and interior fabric. You can make your own and share them. |
 | **NeckFX cockpit camera** | A cockpit camera that moves your head with the car: G forces, bumps, the look into corners, neck sway and glances at cars alongside. Its strength is adjustable. |
-| **Per-car fit** | The visor position, camera and neck pivot are saved per car. Seven cars come tuned: five 2026 F1 cars, the Porsche 919 Street and the Porsche 992 GT3 R. The preview adds two more 2026 F1 cars. In every other car, [fit the visor yourself](#fit-the-visor-to-your-car). |
+| **Per-car fit** | The visor position, camera and neck pivot are saved per car. Seven cars come tuned: five 2026 F1 cars, the Porsche 919 Street and the Porsche 992 GT3 R. The preview adds two more 2026 F1 cars, the VRC Formula Alpha 2026 (CSP version) and the Ferrari SF70H. In every other car, [fit the visor yourself](#fit-the-visor-to-your-car). |
 
 ### The visor from outside
 
 <table>
   <tr>
-    <td width="33%"><img src="images/outside_front_iridium.jpg" alt="Iridium visor, front view in the rain"></td>
-    <td width="33%"><img src="images/outside_halo_rain.jpg" alt="Clear visor under the halo in the rain"></td>
-    <td width="33%"><img src="images/outside_visor_closeup.jpg" alt="Wet visor close up"></td>
+    <td width="33%"><a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/outside_front_iridium.jpg"><img src="images/outside_front_iridium.jpg" alt="Iridium visor, front view in the rain"></a></td>
+    <td width="33%"><a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/outside_halo_rain.jpg"><img src="images/outside_halo_rain.jpg" alt="Clear visor under the halo in the rain"></a></td>
+    <td width="33%"><a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/outside_visor_closeup.jpg"><img src="images/outside_visor_closeup.jpg" alt="Wet visor close up"></a></td>
   </tr>
 </table>
 
@@ -58,7 +68,7 @@
 
 - **In development.** The rain (RainFX2) and the conditions in which some features work are still being developed and may change.
 - **Possible crash when rendering restarts.** The game can crash if rendering restarts while the visor optics are being drawn, especially in the cockpit view through the visor. Be careful with anything that restarts it: the DLSS mode, render scale, sharpness and similar settings. Set them before you drive.
-- **Most cars need a manual fit.** RealVisor does not find the visor position by itself. Every car has a different head position, so in a car that is not tuned the visor can sit in the wrong place or outside your view. No original Kunos car is tuned yet. See [Fit the visor to your car](#fit-the-visor-to-your-car).
+- **Most cars need a manual fit.** RealVisor does not find the visor position by itself. Every car has a different head position, so in a car that is not tuned the visor can sit in the wrong place or outside your view. The only original Kunos car that is tuned is the Ferrari SF70H, in the preview. See [Fit the visor to your car](#fit-the-visor-to-your-car).
 - **Extra FX TAA is not recommended.** With TAA and no upscaler, the drops on the visor can sparkle and flicker heavily. The many tiny drops make it worse, and no RealVisor setting removes it. This comes from how TAA works together with the visor, and we do not expect to be able to fix it. Use an upscaler such as **DLSS** instead, or SMAA. In versions up to 0.14.0-preview2, TAA without an upscaler can also freeze, distort or darken the picture until it is black; 0.14.0-preview3 fixes that part.
 - **MSAA is not supported.** Set **MSAA** to **Off** in the video settings (Content Manager) and restart the game, also when you use DLSS, FSR 3 or XeSS. With MSAA on, CSP gives apps the picture of the previous frame. In versions up to 0.14.0-preview2 the picture then freezes and distorts, and moving parts such as the steering wheel leave a blurred trail. From 0.14.0-preview3 on, the visor is not drawn while MSAA is on, and the app's top line says why.
 - **No visor tint on windscreen water and wipers.** In cars with a windscreen, the game draws the water, wiper streaks and other windscreen effects after the visor. In first person they appear on top of the visor tint, so those areas look untinted. The visor's blur and edge refraction do not affect them either. The preview release fixes the tint, the edge refraction and the visor's inner reflection, but not in VR; the blur away from the edge still does not reach them.
@@ -79,15 +89,15 @@ In Content Manager, open **Settings → Custom Shaders Patch → Camera → Cock
 
 1. Under **Extension**, tick **Active**.
 
-   <img src="images/cm_neckfx_1_menu.png" width="640" alt="Content Manager: Custom Shaders Patch, Cockpit (Neck FX)">
+   <a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/cm_neckfx_1_menu.png"><img src="images/cm_neckfx_1_menu.png" width="640" alt="Content Manager: Custom Shaders Patch, Cockpit (Neck FX)"></a>
 
 2. Under **Replace old CSP implementation with a custom script**, tick **Active**. Tick **Use in replays** too if you want NeckFX in replays.
 
-   <img src="images/cm_neckfx_2_script.png" width="640" alt="Content Manager: the custom script options and the Script list">
+   <a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/cm_neckfx_2_script.png"><img src="images/cm_neckfx_2_script.png" width="640" alt="Content Manager: the custom script options and the Script list"></a>
 
 3. Open the **Script** list and choose **Real Visor** (by saltyH, v0.9.1 or newer).
 
-   <img src="images/cm_neckfx_3_realvisor.png" width="640" alt="Content Manager: Real Visor chosen as the script">
+   <a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/cm_neckfx_3_realvisor.png"><img src="images/cm_neckfx_3_realvisor.png" width="640" alt="Content Manager: Real Visor chosen as the script"></a>
 
 The app's top line shows **NeckFX on** when the camera is running.
 
@@ -95,7 +105,9 @@ The app's top line shows **NeckFX on** when the camera is running.
 
 The first time you use RealVisor, Custom Shaders Patch has to compile its shaders. Until that is done, the visor, the rain or the blur can be missing or look incomplete, and the game can stutter.
 
-- **Wait before you judge it.** Stay parked in the pits until the visor looks complete and the frame rate is steady, then drive. How long this takes depends on your CPU.
+- **Wait before you judge it.** Stay parked in the pits, without pausing the game, until the visor looks complete and the frame rate is steady, then drive. How long this takes depends on your CPU.
+- **The preview shows the progress:** from 0.14.0-preview4 on, a message on the screen and the app window show how many shaders are ready and what is still missing. One shader can take more than a minute, so the number can stand still for a while.
+- **Let the session or the replay run.** While the game is paused or the replay is stopped, the shaders of the water do not start, and they are compiled only once it runs. They also need rain to start.
 - **Later starts are faster,** because the compiled shaders are kept in the game's cache.
 - **It happens again** after a RealVisor or CSP update, after you clear the cache, and the first time you choose another optics quality.
 - **Measure performance only afterwards.** The fps during compilation says nothing about the real cost.
@@ -115,7 +127,8 @@ The app window has three tabs, and the preview adds a fourth, **Binding**.
 - **Config**
   - **Visor:** choose the visor design and the tint. **Auto (weather)** follows the weather with a sunny / not sunny tint; in the preview it is one of the tint choices, in 0.13.3 a separate switch. **hold** sets how long the weather must stay the same before the tint changes.
   - **Image:** visor reflections, optics quality, depth of field, blur quality, tear-off film.
-  - **Rain:** rain on the visor, rain on the helmet shell.
+  - **Rain:** rain on the visor, rain on the helmet shell. In the preview also: **Water on the visor** (Flowing water or Classic drops), **Water map resolution**, **Spray drops**, **Water paths**, **Wear** and **Tear off**.
+  - **Only on my car** (preview): RealVisor is off while you watch another car.
 - **Camera override:** what the visor follows in each game camera. This tab also has the driver neck anchor for outside views, NeckFX camera control and **NeckFX strength** (100 % = as tuned, 0 % = still).
 - **Transform:** [fit the visor position](#fit-the-visor-to-your-car) for the current car.
 - **Binding** (preview): click a field, then press a key or a wheel / gamepad button. To clear a field, hover over it and press Delete. Nothing is assigned by default.
@@ -137,7 +150,7 @@ Put the visor on the camera with every offset at 0, then move it from there. Not
 
 1. **Attach it to the camera.** In **Camera override → Camera profile mapping**, set the current camera (`>`) to **Game camera + offset**.
 2. **Reset the camera.** In **Camera override → NeckFX (Cockpit Camera) → Cockpit camera control**, press **Zero**. The default camera offsets are not 0: they belong to another car.
-3. **Use the values as they are.** In **Transform**, set **Transform apply (this profile)** to **1: values as stored**. This is important: with mode 3, the default, the visor stays at the driver's neck even when it is attached to the camera.
+3. **Use the values as they are.** In **Transform**, set **Transform apply (this profile)** to **1: values as stored**. This is important: with mode 3, the visor stays at the driver's neck even when it is attached to the camera. Mode 3 is the default up to 0.14.0-preview3; from 0.14.0-preview4 on, cars that are not tuned start with mode 1.
 4. **Set the visor to 0.** In **Transform**, set **Pitch**, **Yaw**, **Roll** and **Offset X / Y / Z** to 0, and **Scale** to 1.
 5. **Move it into place.** The visor is now right at the camera, but about 12 cm too high, because its zero point is the neck and not the eyes. Lower **Offset Y** to between -0.08 and -0.12, then adjust the rest in small steps.
 
@@ -179,6 +192,7 @@ The table shows the cost of the visor glass for each optics quality, with blur q
 
 - **Blur quality:** Low → High adds 0.3–0.4 ms, and about 0.9 ms with Ultra optics.
 - **Rain simulation:** about 0.4 ms of CPU and 1.5 ms of GPU while it rains, at any quality. On CSP 0.3.1 it took about 1.9 ms of CPU (measured with RealVisor 0.13.3). It sleeps when the visor is dry.
+- **Flowing water** (0.14.0-preview4) adds to this in heavy rain: about 4.5 ms of GPU with **Water map resolution** on Medium, under 2 ms on Low (default), and nearly nothing on Very low. **Classic drops** has the cost above.
 - Render scale and the DLSS mode are your own settings, and they decide most of the frame time.
 
 **The whole app, on and off:** RealVisor 0.14.0-preview3 on the same PC, an open-wheel car in the rain, DLSS at 33 % of the output resolution. Each value was read once, at one spot.

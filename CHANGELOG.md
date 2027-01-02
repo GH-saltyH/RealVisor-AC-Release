@@ -2,6 +2,45 @@
 
 All notable changes to RealVisor releases. Versions follow the app's `manifest.ini`.
 
+## 0.14.0-preview4 — 2027-01-02
+
+**Preview release.** It needs **CSP 0.3.2-preview76 (build 4382) or newer**. With an older CSP, stay on 0.13.3.
+
+### New, still in development: please try them and tell us what you think
+
+- **Flowing water (preview).** A new model of the water on the visor. Hits spread, tear and draw back. Drops join, run with the air and leave tails. Steady spray closes into a film, which opens into drops and mist again when the spray thins. It is on by default. **Config → Rain → Water on the visor → Classic drops** brings the old water back.
+- **Water map resolution.** How fine the flowing water is: **Very low**, **Low** (default) or **Medium**. In heavy rain on an RTX 3070, it adds this much GPU time compared with Classic drops: about 4.5 ms on Medium, under 2 ms on Low, and nearly nothing on Very low. Nothing is added while the visor is dry.
+- **Spray drops (preview).** Drops from the cars ahead and from the rain fly toward you and shatter on the bodywork. **Config → Rain**: Off / Low / Med / High. The levels change the spray only. Open cars only. They are drawn in the F6 and free cameras too.
+- **Water paths (preview).** On a worn visor, steady spray turns into a film of running water. A new visor keeps its drops.
+- **Wear and tear-off.** Move the **Wear** slider to see a worn visor at once. **Tear off** takes the outer film off with its water and wear. You can assign a key for it in the **Binding** tab.
+- **Only on my car.** When you watch another car, RealVisor is off there and that car shows its own helmet. Off by default.
+- **See when the shaders are ready.** While the game compiles RealVisor's shaders, a message on the screen and the app window show how many are ready, the time so far and what is still missing. One shader can take more than a minute, so the number can stand still for a while.
+
+### Changed
+
+- **Less mist.** The mist no longer glows with the light of the sky, and it covers less of the visor at most.
+- **Small drops of steady spray join** into fewer, larger drops instead of a white layer.
+- **The VRC Formula Alpha 2026 (CSP version) and the Ferrari SF70H are tuned.** The Ferrari is the first original Kunos car. The VRC car comes with its own F6 camera corrections for several skins.
+- **Skins start with a fitting helmet design.** Several driver skins of the tuned 2026 F1 cars and the VRC car now pick their design by themselves. A design you pick yourself stays.
+- **New default values.** Cars that are not tuned now start with the camera and visor values of the VRC Formula Alpha 2026. RealVisor asks once whether to use them.
+
+### Fixed
+
+- **The rim of the visor stays sharp.** It could blur as a whole when there was water on the visor.
+- **Drops and mist keep clean edges** in the out-of-focus blur. 0.14.0-preview3 left fragments around the drops.
+- **F6 camera corrections of your own car** came back wrong after you watched another car. On other cars, pitch, yaw, roll and FOV now work. CSP does not let an app move the position of their F6 cameras.
+- **F6 camera corrections on cars that move their own F6 cameras** (VRC Formula Alpha 2026 CSP) were lost right away. They now stay on, together with the movement the car adds.
+- **F6 camera corrections are kept for each skin.** Skins can bring their own camera mesh, which then blocks the view at another place. A skin without own values uses those of the car; the first change gives it its own. **Copy to the car** makes them the values of every skin without own ones.
+- **The inner reflection is kept** when you come back from an outside camera.
+
+### Known limits
+
+- The first start after the update takes longer, because the shaders are compiled again. The visor can stay without water until that is done.
+- Changing **Water on the visor** or the **Water map resolution** empties the visor.
+- On **Low** and **Very low**, the smallest drops are a little wider and the film is smoother.
+- Not checked in this version: night races in the rain with strong headlights, tunnels, and VR.
+- The other limits of 0.14.0-preview3 still apply.
+
 ## 0.14.0-preview3 — 2026-12-28
 
 **Preview release.** It needs **CSP 0.3.2-preview76 (build 4382) or newer**. With an older CSP, stay on 0.13.3.

@@ -14,7 +14,7 @@ For the basics of a profile, see [Visor profile](visor-profile.md). For the othe
 
 ## Metal
 
-<img src="../../images/metal_maps.jpg" width="900" alt="A part of a shell design: colour, metal map and glitter mask">
+<a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/metal_maps.jpg"><img src="../../images/metal_maps.jpg" width="900" alt="A part of a shell design: colour, metal map and glitter mask"></a>
 
 *A part of `kimi_2026_worldchampion`: the colour, the metal map and the glitter mask.*
 
@@ -79,7 +79,7 @@ Without a mask, all metal is drawn as smooth metal.
 
 ## Prism foil
 
-<img src="../../images/prism_maps.jpg" width="900" alt="A part of a shell design with foil: colour, alpha and metal map">
+<a href="https://raw.githubusercontent.com/GH-saltyH/RealVisor-AC-Release/main/images/prism_maps.jpg"><img src="../../images/prism_maps.jpg" width="900" alt="A part of a shell design with foil: colour, alpha and metal map"></a>
 
 *The crown of `oscar_2025_austin`: the lines and the number are foil.*
 
